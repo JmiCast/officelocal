@@ -17,7 +17,8 @@ test('the landing page carries the brand', async ({ page }) => {
   await expect(page.locator('.brand')).toContainText('OfficeLocal');
   await expect(page.locator('.hero h1')).toContainText('sin subir nada');
   await expect(page.locator('a[data-source-link]')).toHaveAttribute('href', /^https:\/\/github\.com\//);
-  await expect(page).toHaveTitle('OfficeLocal');
+  // A published page has a longer title, written for search engines (pages.spec.js).
+  await expect(page).toHaveTitle(/OfficeLocal/);
   await page.screenshot({ path: 'test-results/shots/portada.png', fullPage: true });
 });
 

@@ -79,6 +79,24 @@ scripts/build
 docker compose -f compose.dist.yaml --profile test run --rm test
 ```
 
+### Páginas y marca
+
+La aplicación es una sola página (`src/index.html`) con huecos (`data-brand-slot`)
+que rellena la marca de `brand/`: `portada.html` es la portada y lo común a todo
+el sitio, y cada `paginas/<nombre>.html` es una página más, servida en
+`/<nombre>/`, con su título, su descripción y sus textos. Todas son la aplicación
+completa: se puede abrir o crear un documento desde cualquiera.
+
+En desarrollo no se construye nada: `src/app/brand.js` rellena los huecos en el
+navegador y solo existe la portada. Al construir, `scripts/pages` escribe cada
+página ya rellena en `dist/` (con su enlace canónico, etiquetas Open Graph y
+JSON-LD) y genera `sitemap.xml`. Una página con `<meta name="shortcut">` tiene
+además una segunda dirección que abre un documento nuevo sin pasar por ella
+(por ejemplo `/word/`), pensada para guardarla en favoritos. Las pruebas de esas
+páginas (`tests/specs/pages.spec.js`) solo corren contra `dist/`.
+
+Sin `brand/`, se publica la aplicación tal cual, con sus textos neutros.
+
 ### Actualizar ONLYOFFICE
 
 1. Cambiar `ONLYOFFICE_VERSION` (y `X2T_WASM_VERSION` si procede) en `versions.env`.
@@ -97,8 +115,8 @@ docker compose -f compose.dist.yaml --profile test run --rm test
 | `deploy/` | `.htaccess` para el hosting, recorte de vendor y notas de despliegue |
 | `worker/` | API del sitio: contadores, valoraciones y reportes (Cloudflare Worker + D1) |
 | `tests/` | Pruebas de humo (Playwright en contenedor) |
-| `brand/` | Marca y textos de la portada (derechos reservados, ver `brand/AVISO.md`) |
-| `scripts/` | Descarga y actualización de los binarios de terceros |
+| `brand/` | Marca y textos de la portada y de las demás páginas (derechos reservados, ver `brand/AVISO.md`) |
+| `scripts/` | Descarga y actualización de los binarios de terceros, construcción de `dist/` y de sus páginas (`scripts/pages/`) |
 | `docker/` | Contenedores de desarrollo, herramientas y pruebas |
 | `tests/` | Pruebas de humo con Playwright |
 | `patches/` | Parches sobre ONLYOFFICE. Vacío a propósito |

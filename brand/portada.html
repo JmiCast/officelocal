@@ -3,13 +3,47 @@
   Marca y textos de la portada. © 2026 OfficeLocal. Todos los derechos
   reservados: este fichero NO se distribuye bajo la AGPL (ver AVISO.md).
 
-  La aplicación (src/app/brand.js) copia cada <template data-slot="x"> dentro
-  del elemento de la página que tiene data-brand-slot="x".
+  Cada <template data-slot="x"> rellena el elemento de la página que tiene
+  data-brand-slot="x". En desarrollo lo hace la aplicación en el navegador
+  (src/app/brand.js); al publicar, scripts/pages lo deja escrito en cada página.
+
+  Este fichero es la portada y, además, lo común a todo el sitio: el nombre, la
+  dirección (el enlace canónico), las etiquetas og: y la descripción JSON-LD.
+  Las demás páginas están en paginas/ y heredan de aquí los huecos que no definen.
 -->
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="application-name" content="OfficeLocal">
+  <link rel="canonical" href="https://officelocal.app/">
+  <title>OfficeLocal: Word, Excel y PowerPoint online gratis, sin registro</title>
+  <meta name="description" content="Abre, edita y guarda documentos de Word, Excel y PowerPoint en el navegador. Gratis, sin registro y sin subir nada: tus archivos no salen de tu equipo.">
+  <meta property="og:site_name" content="OfficeLocal">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="/brand/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "OfficeLocal",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Cualquiera con un navegador actual",
+    "browserRequirements": "Requiere JavaScript y WebAssembly",
+    "inLanguage": "es",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "featureList": [
+      "Editor de documentos de texto (.docx, .odt, .doc)",
+      "Editor de hojas de cálculo (.xlsx, .ods, .xls, .csv)",
+      "Editor de presentaciones (.pptx, .odp, .ppt)",
+      "Exportación a PDF",
+      "Funciona sin conexión después del primer uso",
+      "Los archivos no se suben a ningún servidor"
+    ]
+  }
+  </script>
 </head>
 <body>
   <template data-slot="marca">
@@ -50,9 +84,82 @@
         </p>
       </article>
     </section>
+
+    <section class="faq">
+      <h2>Preguntas frecuentes</h2>
+
+      <h3>¿De verdad es gratis y sin registro?</h3>
+      <p>
+        Sí. No hay cuenta que crear, ni periodo de prueba, ni versión de pago, ni anuncios. Entras,
+        abres o creas un documento y trabajas.
+      </p>
+
+      <h3>¿Dónde se guardan mis documentos?</h3>
+      <p>
+        En tu equipo, donde tú elijas. En Chrome y Edge se guardan directamente sobre el archivo de tu
+        disco; en Firefox y Safari se descarga una copia. No hay almacenamiento en la nube: nosotros no
+        tenemos tus archivos.
+      </p>
+
+      <h3>¿Funciona sin conexión?</h3>
+      <p>
+        Sí, después de la primera vez. Lo que ya has usado con conexión (por ejemplo, el editor de
+        texto) sigue funcionando sin ella: puedes crear, editar y guardar documentos.
+      </p>
+
+      <h3>¿Es Microsoft Office?</h3>
+      <p>
+        No. Es un editor independiente, basado en ONLYOFFICE Docs, que lee y escribe los mismos formatos
+        de archivo que Word, Excel y PowerPoint. No está afiliado a Microsoft.
+      </p>
+
+      <h3>¿Puedo editar un documento con otra persona a la vez?</h3>
+      <p>
+        No. Precisamente porque tus archivos no pasan por ningún servidor, no hay edición compartida ni
+        enlaces para compartir. Es un editor para trabajar tú con tus archivos.
+      </p>
+    </section>
+  </template>
+
+  <template data-slot="enlaces">
+    <nav class="links" aria-label="Todo lo que puedes hacer">
+      <div>
+        <h2>Editores</h2>
+        <ul>
+          <li><a href="/word-online/">Word online gratis</a></li>
+          <li><a href="/excel-online/">Excel online gratis</a></li>
+          <li><a href="/powerpoint-online/">PowerPoint online gratis</a></li>
+          <li><a href="/alternativa-a-office/">Alternativa gratis a Office</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Abrir archivos</h2>
+        <ul>
+          <li><a href="/abrir-docx/">Abrir DOCX sin Word</a></li>
+          <li><a href="/abrir-xlsx/">Abrir XLSX sin Excel</a></li>
+          <li><a href="/abrir-pptx/">Abrir PPTX sin PowerPoint</a></li>
+          <li><a href="/abrir-odt/">Abrir ODT, ODS y ODP</a></li>
+          <li><a href="/abrir-csv/">Abrir CSV en columnas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Convertir</h2>
+        <ul>
+          <li><a href="/word-a-pdf/">Word a PDF</a></li>
+          <li><a href="/excel-a-pdf/">Excel a PDF</a></li>
+          <li><a href="/powerpoint-a-pdf/">PowerPoint a PDF</a></li>
+          <li><a href="/odt-a-word/">ODT a Word</a></li>
+          <li><a href="/doc-a-docx/">DOC a DOCX</a></li>
+        </ul>
+      </div>
+    </nav>
   </template>
 
   <template data-slot="pie">
+    <p>
+      Microsoft, Word, Excel, PowerPoint y Office son marcas de Microsoft Corporation; este sitio no
+      está afiliado a Microsoft ni cuenta con su respaldo.
+    </p>
     <p>© 2026 OfficeLocal. El nombre, el logotipo y los textos de esta página no forman parte del código libre.</p>
   </template>
 </body>

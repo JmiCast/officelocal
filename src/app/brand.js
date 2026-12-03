@@ -4,11 +4,18 @@
 // <template data-slot="..."> elements, each replacing the content of every
 // element with the same `data-brand-slot`. Without it the page keeps its
 // neutral defaults.
+//
+// That is how it works in development. A published page comes with its brand
+// already written in (scripts/pages) and says so in <html data-brand="name">:
+// nothing is fetched.
 
 const BRAND_URL = '/brand/portada.html';
 
 /** @returns {Promise<string | null>} the product name, if there is a brand */
 export async function applyBrand() {
+  const built = document.documentElement.dataset.brand;
+  if (built) return built;
+
   let source;
   try {
     const response = await fetch(BRAND_URL);

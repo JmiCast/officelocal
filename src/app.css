@@ -85,6 +85,14 @@ a { color: var(--accent); }
 .hero h1 { margin: 0 0 0.75rem; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
 .hero p { margin: 0 auto; max-width: 40rem; font-size: 1.15rem; color: var(--ink-soft); text-wrap: pretty; }
 
+/* A page can be about one way of starting (<html data-focus>, written by
+   scripts/pages): that one goes first. */
+.start { display: grid; }
+[data-focus="open"] .open-zone { order: -1; margin: 0 0 1rem; }
+[data-focus="word"] .card-word, [data-focus="cell"] .card-cell, [data-focus="slide"] .card-slide { order: -1; border-color: var(--tone); }
+/* A page that opens a document at once (<html data-start>, app/main.js) shows nothing before it. */
+[data-start] .home { visibility: hidden; }
+
 .new-documents { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
 
 .card {
@@ -176,7 +184,7 @@ a { color: var(--accent); }
 
 /* ------------------------------------------------- feedback (app/report.js, app/rating.js) */
 
-.rating { position: relative; margin: 0 auto 1.5rem; padding: 1rem 2.75rem; max-width: 28rem; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.rating { position: relative; order: -2; width: 100%; margin: 0 auto 1.5rem; padding: 1rem 2.75rem; max-width: 28rem; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .rating-title { margin: 0 0 0.6rem; font-weight: 600; }
 .rating-close { position: absolute; top: 0.5rem; right: 0.5rem; }
 .faces { display: flex; justify-content: center; gap: 1rem; }

@@ -20,7 +20,9 @@ docker compose -f compose.dist.yaml --profile test run --rm test
 | Ruta | Contenido | Caché |
 |---|---|---|
 | `/` (`index.html`, `sw.js`, `app/`, `server/`, `x2t/`…) | Nuestro código | `no-cache`: se revalida siempre |
-| `/brand/` | Marca y textos de la portada | `no-cache` |
+| `/<página>/index.html` | Las páginas de `brand/paginas/` y sus accesos directos (`/word/`…), escritas por `scripts/pages` | `no-cache` |
+| `/brand/` | Logotipo, estilos e iconos de la marca (los textos van ya dentro de cada página) | `no-cache` |
+| `/robots.txt`, `/sitemap.xml` | Para los buscadores; el sitemap se genera con las páginas | `no-cache` |
 | `/vendor-info.js` | Id y ruta de la versión de vendor publicada | `no-cache` |
 | `/v/<id>/` | ONLYOFFICE y x2t, recortados (`dist-filter.txt`) | un año, `immutable` |
 

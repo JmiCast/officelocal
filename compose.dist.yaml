@@ -36,7 +36,7 @@ services:
       - test-node-modules:/repo/tests/node_modules
     working_dir: /repo/tests
     ipc: host
-    command: npx playwright test deploy roundtrip shell offline pdf
+    command: npx playwright test deploy pages roundtrip shell offline pdf
 
 volumes:
   test-node-modules:

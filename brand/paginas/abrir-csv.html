@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- Página /abrir-csv/. © 2026 OfficeLocal. Todos los derechos reservados (ver AVISO.md). -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Abrir CSV online separado por columnas, gratis | OfficeLocal</title>
+  <meta name="description" content="Abre un archivo CSV online con los datos bien separados en columnas y pásalo a Excel (.xlsx). Gratis, sin registro y sin subir tus datos a ningún sitio.">
+  <meta name="focus" content="open">
+</head>
+<body>
+  <template data-slot="hero">
+    <h1>Abrir un CSV online, bien separado en columnas</h1>
+    <p>
+      Abre tu archivo .csv eligiendo el delimitador, con cada dato en su celda, y guárdalo como hoja de
+      Excel si quieres. Gratis, sin registro y sin subir tus datos a ningún servidor.
+    </p>
+  </template>
+
+  <template data-slot="secciones">
+    <section class="steps">
+      <h2>Cómo abrir un CSV separado por columnas</h2>
+      <ol>
+        <li><strong>Elige el archivo.</strong> Pulsa «Abrir un archivo» y selecciona el .csv, o arrástralo hasta esta página.</li>
+        <li><strong>Elige el delimitador.</strong> Aparece la ventana «Elegir opciones de CSV», con una vista previa. En «Delimitador» selecciona el carácter que separa los datos en tu archivo: normalmente «Punto y coma» o «Coma». Si las letras con tilde se ven mal, cambia también la «Codificación».</li>
+        <li><strong>Acepta.</strong> Los datos se reparten en columnas, uno por celda, listos para ordenar, filtrar o calcular.</li>
+        <li><strong>Guárdalo como Excel.</strong> Al pulsar «Guardar» se crea un .xlsx con tus datos ya en columnas. Tu CSV original no se modifica.</li>
+      </ol>
+    </section>
+
+    <section class="prose">
+      <h2>Por qué un CSV se abre con todo en una sola columna</h2>
+      <p>
+        Un CSV es un archivo de texto donde cada línea es una fila y los datos van separados por un
+        carácter. El problema es que ese carácter no siempre es el mismo: en los países de habla inglesa
+        es la coma, pero en España y buena parte de Latinoamérica, donde la coma se usa para los
+        decimales, los programas suelen exportar con punto y coma.
+      </p>
+      <p>
+        Cuando el programa que abre el archivo espera un separador y el archivo trae otro, no reconoce
+        dónde acaba cada dato y lo mete todo en la columna A. No es que el archivo esté mal: basta con
+        decirle cuál es el delimitador correcto, que es justo lo que te pregunta la ventana de opciones
+        al abrirlo aquí.
+      </p>
+
+      <h2>Tildes y eñes que salen como símbolos raros</h2>
+      <p>
+        El otro problema típico es la codificación. Los CSV exportados desde Excel en Windows suelen ir
+        en la codificación «Windows-1252», y los que salen de aplicaciones web, en «UTF-8». OfficeLocal
+        detecta los casos más habituales por sí solo; si aun así ves «Ã±» donde debería haber una «ñ»,
+        vuelve a abrir el archivo y prueba con otra codificación en la ventana de opciones.
+      </p>
+    </section>
+
+    <section class="features">
+      <article>
+        <h2>De CSV a Excel</h2>
+        <p>
+          El resultado se guarda como .xlsx, con las columnas ya separadas, para abrirlo después en
+          Excel o en cualquier hoja de cálculo sin más preguntas.
+        </p>
+      </article>
+      <article>
+        <h2>Sin subir tus datos</h2>
+        <p>
+          Un CSV suele ser una exportación de clientes, pedidos o movimientos del banco. Aquí se abre
+          dentro de tu navegador y no sale de tu equipo.
+        </p>
+      </article>
+      <article>
+        <h2>Sin instalar nada</h2>
+        <p>
+          No necesitas Excel ni ningún otro programa: solo un navegador actual, en cualquier sistema.
+        </p>
+      </article>
+    </section>
+
+    <section class="faq">
+      <h2>Preguntas frecuentes</h2>
+
+      <h3>¿Cómo sé qué delimitador usa mi CSV?</h3>
+      <p>
+        Ábrelo con el Bloc de notas o cualquier editor de texto y mira qué hay entre dato y dato: una
+        coma, un punto y coma o un tabulador. Si no quieres mirarlo, prueba primero con punto y coma y,
+        si sale todo junto, vuelve a abrirlo con coma.
+      </p>
+
+      <h3>¿Puedo guardar los cambios en el propio CSV?</h3>
+      <p>
+        Por ahora no: lo guardamos como .xlsx. Preferimos eso a escribir un CSV que pueda perder
+        caracteres como el símbolo del euro; es una limitación que tenemos pendiente de resolver.
+      </p>
+
+      <h3>¿Puedo convertir un CSV a Excel gratis?</h3>
+      <p>Sí: ábrelo, comprueba que las columnas están bien y pulsa «Guardar». Obtienes un .xlsx.</p>
+
+      <h3>¿Sirve para archivos .txt con datos separados por tabuladores?</h3>
+      <p>
+        Los .txt se abren como documento de texto, no como hoja de cálculo. Si tu archivo de datos acaba
+        en .txt, cámbiale la extensión a .csv y elige «Tabulador» como delimitador.
+      </p>
+
+      <h3>¿Hay límite de tamaño?</h3>
+      <p>
+        Ninguno fijado por nosotros; depende de la memoria de tu equipo. Los CSV de miles de filas se
+        abren bien; los de cientos de miles pueden ir lentos.
+      </p>
+    </section>
+  </template>
+</body>
+</html>

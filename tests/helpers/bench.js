@@ -12,16 +12,16 @@ export class Bench {
    * Native file pickers cannot be driven from a test, so by default the app is
    * made to believe the browser has none: it then opens files through an
    * <input> and saves them as downloads. `nativePickers: true` leaves them
-   * alone, for tests that install their own.
+   * alone, for tests that install their own. `path`: another page of the site.
    */
-  async goto({ nativePickers = false } = {}) {
+  async goto({ nativePickers = false, path = '/' } = {}) {
     if (!nativePickers) {
       await this.page.addInitScript(() => {
         window.showOpenFilePicker = undefined;
         window.showSaveFilePicker = undefined;
       });
     }
-    await this.page.goto('/');
+    await this.page.goto(path);
   }
 
   // Waits until the document is ready. Formats without a declared encoding

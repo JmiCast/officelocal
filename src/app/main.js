@@ -55,7 +55,9 @@ function render() {
   if (workspace.name) $('doc-name').textContent = workspace.name;
   $('doc-dirty').hidden = !workspace.dirty;
   const site = productName ?? baseTitle;
-  document.title = workspace.isOpen ? `${workspace.dirty ? '● ' : ''}${workspace.name} — ${site}` : site;
+  // A page published with its brand keeps the title it was written with.
+  const idle = document.documentElement.dataset.brand ? baseTitle : site;
+  document.title = workspace.isOpen ? `${workspace.dirty ? '● ' : ''}${workspace.name} — ${site}` : idle;
 }
 
 function renderTheme() {
@@ -226,6 +228,13 @@ applyBrand().then((name) => {
 
 // Get the service worker ready before the first document is opened.
 ensureServiceWorker().catch((error) => showNotice(error.message));
+
+// A page can ask for a new document at once (<html data-start="word">): the
+// address people keep in their bookmarks to go straight to an editor. The
+// landing page stays hidden until then (app.css).
+const root = document.documentElement;
+const started = NEW_DOCUMENTS[root.dataset.start] ? openNew(root.dataset.start) : Promise.resolve();
+started.finally(() => delete root.dataset.start);
 
 // Anything that escapes the handlers above.
 window.addEventListener('error', (event) => failed('script', event.error ?? event.message));

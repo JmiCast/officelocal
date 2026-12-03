@@ -13,6 +13,11 @@
     { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "/brand/logo.svg", "sizes": "any", "type": "image/svg+xml" }
   ],
+  "shortcuts": [
+    { "name": "Documento nuevo", "short_name": "Documento", "url": "/word/" },
+    { "name": "Hoja de cálculo nueva", "short_name": "Hoja de cálculo", "url": "/excel/" },
+    { "name": "Presentación nueva", "short_name": "Presentación", "url": "/powerpoint/" }
+  ],
   "file_handlers": [
     {
       "action": "/",
