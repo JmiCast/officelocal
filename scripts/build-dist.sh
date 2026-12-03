@@ -2,7 +2,7 @@
 # Assembles dist/: the static site, ready to upload. Runs in the tools container.
 #
 #   dist/                 our code (src/) and deploy/htaccess
-#   dist/brand/           brand/
+#   dist/brand/           brand/ (its robots.txt and sitemap.xml go to dist/)
 #   dist/vendor-info.js   id and URL of the vendor tree
 #   dist/v/<id>/          ONLYOFFICE and x2t, trimmed (deploy/dist-filter.txt)
 
@@ -18,7 +18,12 @@ id=$(sed -n 's/.*id: "\([^"]*\)".*/\1/p' "$info")
 log "our code"
 mkdir -p "$DIST/v/$id"
 rsync -a --delete --exclude '/v/' --exclude '/brand/' --exclude '/vendor-info.js' --exclude '/.htaccess' "$REPO/src/" "$DIST/"
-rsync -a --delete "$REPO/brand/" "$DIST/brand/"
+rsync -a --delete --exclude '/robots.txt' --exclude '/sitemap.xml' "$REPO/brand/" "$DIST/brand/"
+# Files search engines look for at the root; they name the domain, so they are
+# part of the brand (a copy of the code without brand/ publishes none).
+for file in robots.txt sitemap.xml; do
+  [ ! -f "$REPO/brand/$file" ] || cp "$REPO/brand/$file" "$DIST/$file"
+done
 cp "$info" "$DIST/vendor-info.js"
 cp "$REPO/deploy/htaccess" "$DIST/.htaccess"
 
