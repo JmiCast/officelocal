@@ -9,7 +9,10 @@
 // already written in (scripts/pages) and says so in <html data-brand="name">:
 // nothing is fetched.
 
-const BRAND_URL = '/brand/portada.html';
+import { locale } from './i18n.js';
+
+// One brand file per language: Spanish at the top, the others in a folder.
+const BRAND_URL = locale === 'es' ? '/brand/portada.html' : `/brand/${locale}/portada.html`;
 
 /** @returns {Promise<string | null>} the product name, if there is a brand */
 export async function applyBrand() {

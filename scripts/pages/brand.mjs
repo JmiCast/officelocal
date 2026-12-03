@@ -1,9 +1,11 @@
-// Reads the brand (brand/): the site-wide file and one file per page.
+// Reads a brand: the site-wide file and one file per page. There is one per
+// language of the site: brand/ in Spanish, brand/en/ in English.
 //
-//   brand/portada.html      the home page, and what every page shares: the
-//                           product name, the site's address (its canonical
-//                           link), `og:` tags and the JSON-LD description.
-//   brand/paginas/<x>.html  the page served at /<x>/.
+//   portada.html      the home page, and what every page shares: the product
+//                     name, the site's address (its canonical link, which for
+//                     a language other than Spanish ends in its folder: /en/),
+//                     `og:` tags and the JSON-LD description.
+//   paginas/<x>.html  the page served at <home>/<x>/.
 //
 // Both are HTML: a <head> with the page's own <title> and description, and one
 // <template data-slot="..."> per slot of the shell. A page falls back to the
@@ -43,7 +45,8 @@ export async function readBrand(brandDir) {
   }
 
   const canonical = first(/<link rel="canonical" href="([^"]*)"/, source);
-  if (!canonical) throw new Error('brand/portada.html needs <link rel="canonical" href="https://…/">: the address of the site');
+  if (!canonical) throw new Error(`${brandDir}/portada.html needs <link rel="canonical" href="https://…/">: the address of the site`);
+  const home = new URL(canonical).pathname;
   const jsonLd = first(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/, source);
 
   const pages = [];
@@ -51,8 +54,8 @@ export async function readBrand(brandDir) {
   const files = await readdir(pagesDir).catch(() => []);
   for (const file of files.filter((name) => name.endsWith('.html')).sort()) {
     const page = parsePage(await readFile(join(pagesDir, file), 'utf8'));
-    if (!page.title || !page.description) throw new Error(`brand/paginas/${file} needs a <title> and a description`);
-    pages.push({ ...page, path: `/${file.replace(/\.html$/, '')}/` });
+    if (!page.title || !page.description) throw new Error(`${pagesDir}/${file} needs a <title> and a description`);
+    pages.push({ ...page, path: `${home}${file.replace(/\.html$/, '')}/` });
   }
 
   return {
@@ -61,7 +64,7 @@ export async function readBrand(brandDir) {
     // `og:` tags that are the same on every page (site name, locale, image).
     socialTags: [...source.matchAll(/<meta property="(og:[^"]+)" content="([^"]*)"/g)].map(([, property, content]) => ({ property, content })),
     jsonLd: jsonLd ? JSON.parse(jsonLd) : null,
-    home: { ...parsePage(source), path: '/' },
+    home: { ...parsePage(source), path: home },
     pages,
   };
 }

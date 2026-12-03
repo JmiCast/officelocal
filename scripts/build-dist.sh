@@ -2,7 +2,8 @@
 # Assembles dist/: the static site, ready to upload. Runs in the tools container.
 #
 #   dist/                 our code (src/) and deploy/htaccess
-#   dist/**/index.html    the pages: the shell with the brand written in (scripts/pages)
+#   dist/**/index.html    the pages: the shell with the brand written in (scripts/pages);
+#                         dist/en/ holds the ones in English
 #   dist/brand/           brand/, without the sources of those pages
 #   dist/robots.txt, sitemap.xml
 #   dist/vendor-info.js   id and URL of the vendor tree
@@ -20,10 +21,10 @@ id=$(sed -n 's/.*id: "\([^"]*\)".*/\1/p' "$info")
 log "our code"
 mkdir -p "$DIST/v/$id"
 rsync -a --delete --exclude '/v/' --exclude '/brand/' --exclude '/vendor-info.js' --exclude '/.htaccess' "$REPO/src/" "$DIST/"
-# The brand, if there is one. Its page sources (portada.html, paginas/) are
-# not published: scripts/pages writes them into the pages themselves.
+# The brand, if there is one. Its page sources (portada.html and paginas/, of
+# each language) are not published: scripts/pages writes them into the pages.
 if [ -d "$REPO/brand" ]; then
-  rsync -a --delete --delete-excluded --exclude '/portada.html' --exclude '/paginas/' --exclude '/robots.txt' "$REPO/brand/" "$DIST/brand/"
+  rsync -a --delete --delete-excluded --prune-empty-dirs --exclude 'portada.html' --exclude 'paginas/' --exclude '/robots.txt' "$REPO/brand/" "$DIST/brand/"
   # Search engines look for it at the root. It names the domain, so it is part
   # of the brand: a copy of the code without brand/ publishes none.
   [ ! -f "$REPO/brand/robots.txt" ] || cp "$REPO/brand/robots.txt" "$DIST/robots.txt"

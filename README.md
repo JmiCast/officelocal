@@ -97,6 +97,21 @@ páginas (`tests/specs/pages.spec.js`) solo corren contra `dist/`.
 
 Sin `brand/`, se publica la aplicación tal cual, con sus textos neutros.
 
+### Idiomas
+
+La aplicación está escrita en español y traducida al inglés, que se sirve bajo
+`/en/` (el idioma lo decide la dirección). Cada texto es su propia clave: en el
+código se pide con `t('Guardar')` y en `src/index.html` se traducen los elementos
+marcados con `data-i18n` (solo texto) y todos los `title`, `aria-label` y
+`placeholder`. Las traducciones están en `src/app/locale-en.mjs`, y el editor de
+ONLYOFFICE se abre en el mismo idioma.
+
+En desarrollo, `src/app/i18n.js` traduce la página en el navegador; al construir,
+`scripts/pages/localize.mjs` aplica las mismas reglas y deja `dist/en/` ya
+traducido, con la marca de `brand/en/` y enlaces `hreflang` entre las páginas que
+existen en los dos idiomas. Si a un texto marcado le falta traducción, la
+construcción falla.
+
 ### Actualizar ONLYOFFICE
 
 1. Cambiar `ONLYOFFICE_VERSION` (y `X2T_WASM_VERSION` si procede) en `versions.env`.

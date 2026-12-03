@@ -1,6 +1,7 @@
 // "Report a problem", from the editor's bar: what the user writes plus, if
 // they leave it ticked, the technical context they can read before sending.
 
+import { t } from './i18n.js';
 import { sendReport, technicalContext } from './telemetry.js';
 
 const CLOSE_AFTER_MS = 1500;
@@ -29,20 +30,20 @@ export function setUpReport(dialog, documentInfo) {
     event.preventDefault();
     const text = message.value.trim();
     if (!text) {
-      setStatus('Cuéntanos qué ha pasado antes de enviarlo.', 'error');
+      setStatus(t('Cuéntanos qué ha pasado antes de enviarlo.'), 'error');
       message.focus();
       return;
     }
     send.disabled = true;
-    setStatus('Enviando…');
+    setStatus(t('Enviando…'));
     const context = includeContext.checked ? technicalContext(documentInfo()) : null;
     const sent = await sendReport(text, context);
     send.disabled = false;
     if (!sent) {
-      setStatus('No se ha podido enviar. Comprueba la conexión y vuelve a intentarlo.', 'error');
+      setStatus(t('No se ha podido enviar. Comprueba la conexión y vuelve a intentarlo.'), 'error');
       return;
     }
-    setStatus('Gracias, lo hemos recibido.', 'done');
+    setStatus(t('Gracias, lo hemos recibido.'), 'done');
     setTimeout(() => dialog.close(), CLOSE_AFTER_MS);
   });
 

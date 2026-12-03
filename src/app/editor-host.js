@@ -4,6 +4,7 @@
 import { ONLYOFFICE_URL, ONLYOFFICE_BUILD_NUMBER } from '../config.js';
 import { DocSession } from '../server/doc-session.js';
 import { editorFor, extensionOf, saveTypeFor } from './file-types.js';
+import { locale, t } from './i18n.js';
 import { editorTheme } from './theme.js';
 
 let apiPromise = null;
@@ -13,7 +14,7 @@ function loadDocsApi() {
     const script = document.createElement('script');
     script.src = `${ONLYOFFICE_URL}web-apps/apps/api/documents/api.js`;
     script.onload = () => resolve(window.DocsAPI);
-    script.onerror = () => reject(new Error('No se pudo cargar el editor.'));
+    script.onerror = () => reject(new Error(t('No se pudo cargar el editor.')));
     document.head.append(script);
   });
   return apiPromise;
@@ -55,7 +56,7 @@ export async function openEditor({ placeholderId, file, converter, onEdit, onSav
   const DocsAPI = await loadDocsApi();
   const fileType = extensionOf(file.name);
   const documentType = editorFor(fileType);
-  if (!documentType) throw new Error(`Formato no admitido: .${fileType}`);
+  if (!documentType) throw new Error(t('Formato no admitido: .{format}', { format: fileType }));
 
   // Unique per opening: the editor caches by key.
   const key = crypto.randomUUID().replaceAll('-', '');
@@ -102,8 +103,8 @@ export async function openEditor({ placeholderId, file, converter, onEdit, onSav
       },
       editorConfig: {
         mode: 'edit',
-        lang: 'es',
-        user: { id: 'local', name: 'Yo' },
+        lang: locale,
+        user: { id: 'local', name: t('Yo') },
         coEditing: { mode: 'fast', change: false },
         // The editor reads the theme from storage first (app/theme.js); this
         // public setting is the same choice, should that ever change.
@@ -112,7 +113,7 @@ export async function openEditor({ placeholderId, file, converter, onEdit, onSav
       events: {
         onDocumentReady: resolve,
         onError: ({ data }) => {
-          const error = new Error(`Error del editor ${data.errorCode}: ${data.errorDescription}`);
+          const error = new Error(t('Error del editor {code}: {description}', { code: data.errorCode, description: data.errorDescription }));
           reject(error);
           pendingSave?.reject(error);
           pendingSave = null;
@@ -161,7 +162,7 @@ export async function openEditor({ placeholderId, file, converter, onEdit, onSav
      * its changes first (and stays "modified" until we answer): no wait.
      */
     async save(targetType = saveTypeFor(fileType), { flushed = false } = {}) {
-      pendingSave?.reject(Object.assign(new Error('Guardado sustituido por otro.'), { superseded: true }));
+      pendingSave?.reject(Object.assign(new Error(t('Guardado sustituido por otro.')), { superseded: true }));
       const complete = flushed || (await settled());
       const result = await new Promise((resolve, reject) => {
         pendingSave = { resolve, reject };

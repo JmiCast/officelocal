@@ -22,6 +22,26 @@ test('the landing page carries the brand', async ({ page }) => {
   await page.screenshot({ path: 'test-results/shots/portada.png', fullPage: true });
 });
 
+test('under /en/ the app and the editor are in English', async ({ page }) => {
+  const bench = new Bench(page);
+  await bench.goto({ path: '/en/' });
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('#open')).toHaveText('Open a file');
+  await expect(page.locator('.hero h1')).toContainText('nothing uploaded');
+  await expect(page.locator('.brand')).toHaveAttribute('href', '/en/');
+  // Only the other language is offered.
+  await expect(page.locator('.languages a:visible')).toHaveText(['Español']);
+  await page.screenshot({ path: 'test-results/shots/portada-en.png', fullPage: true });
+
+  await bench.create('word');
+  await expect(page.locator('#doc-name')).toHaveText('Document.docx');
+  await expect(page.locator('#save')).toHaveText('Save');
+  // The editor's own interface: its first tab.
+  await expect(bench.editor.getByText('File', { exact: true }).first()).toBeVisible();
+  await page.screenshot({ path: 'test-results/shots/editor-en.png' });
+  await bench.close();
+});
+
 test('unsaved changes are tracked and protected', async ({ page }) => {
   const bench = new Bench(page);
   await bench.goto();

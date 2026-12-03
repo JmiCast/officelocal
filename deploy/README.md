@@ -21,6 +21,7 @@ docker compose -f compose.dist.yaml --profile test run --rm test
 |---|---|---|
 | `/` (`index.html`, `sw.js`, `app/`, `server/`, `x2t/`…) | Nuestro código | `no-cache`: se revalida siempre |
 | `/<página>/index.html` | Las páginas de `brand/paginas/` y sus accesos directos (`/word/`…), escritas por `scripts/pages` | `no-cache` |
+| `/en/index.html` | La portada en inglés: la misma aplicación, traducida al construir (`brand/en/`) | `no-cache` |
 | `/brand/` | Logotipo, estilos e iconos de la marca (los textos van ya dentro de cada página) | `no-cache` |
 | `/robots.txt`, `/sitemap.xml` | Para los buscadores; el sitemap se genera con las páginas | `no-cache` |
 | `/vendor-info.js` | Id y ruta de la versión de vendor publicada | `no-cache` |

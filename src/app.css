@@ -81,6 +81,12 @@ a { color: var(--accent); }
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
 .brand img { width: 2rem; height: 2rem; }
 
+/* The other languages of the site: the page's own is not offered. */
+.languages { display: flex; gap: 1rem; font-size: 0.95rem; }
+.languages a { color: var(--ink-soft); text-decoration: none; }
+.languages a:hover, .languages a:focus-visible { color: var(--accent); text-decoration: underline; }
+html:lang(es) .languages [hreflang="es"], html:lang(en) .languages [hreflang="en"] { display: none; }
+
 .hero { padding: 2.5rem 0 2rem; text-align: center; }
 .hero h1 { margin: 0 0 0.75rem; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
 .hero p { margin: 0 auto; max-width: 40rem; font-size: 1.15rem; color: var(--ink-soft); text-wrap: pretty; }

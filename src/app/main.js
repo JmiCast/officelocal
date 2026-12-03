@@ -4,7 +4,8 @@ import { ONLYOFFICE_URL, SOURCE_URL, X2T_URL } from '../config.js';
 import { createConverter } from '../x2t/x2t-client.js';
 import { applyBrand } from './brand.js';
 import { droppedFile, openHandle, pickFile } from './file-access.js';
-import { NEW_DOCUMENTS, OPENABLE_EXTENSIONS, editorFor, extensionOf, saveTypeFor } from './file-types.js';
+import { NEW_DOCUMENTS, NEW_DOCUMENTS_LOCALE, OPENABLE_EXTENSIONS, editorFor, extensionOf, saveTypeFor } from './file-types.js';
+import { t, translatePage } from './i18n.js';
 import { setUpRating } from './rating.js';
 import { setUpReport } from './report.js';
 import { ensureServiceWorker } from './service-worker.js';
@@ -13,6 +14,9 @@ import { currentTheme, setTheme, watchTheme } from './theme.js';
 import { Workspace } from './workspace.js';
 
 const $ = (id) => document.getElementById(id);
+
+// Before anything reads a text of the page.
+translatePage();
 
 const baseTitle = document.title;
 let productName = null;
@@ -63,7 +67,7 @@ function render() {
 function renderTheme() {
   const dark = currentTheme() === 'dark';
   document.documentElement.classList.toggle('theme-dark', dark);
-  const label = dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+  const label = dark ? t('Cambiar a modo claro') : t('Cambiar a modo oscuro');
   $('theme').title = label;
   $('theme').setAttribute('aria-label', label);
 }
@@ -74,7 +78,8 @@ function showNotice(text) {
 }
 
 const confirmDiscard = () =>
-  !workspace.dirty || confirm(`«${workspace.name}» tiene cambios sin guardar.\n\n¿Quieres descartarlos?`);
+  !workspace.dirty ||
+  confirm(`${t('«{name}» tiene cambios sin guardar.', { name: workspace.name })}\n\n${t('¿Quieres descartarlos?')}`);
 
 // --------------------------------------------------------------- actions
 
@@ -83,11 +88,12 @@ async function open(file, { kind } = {}) {
   if (!file || !confirmDiscard()) return;
   showNotice('');
   if (!editorFor(extensionOf(file.name))) {
-    return showNotice(`No sabemos abrir «${file.name}». Formatos admitidos: ${OPENABLE_EXTENSIONS.join(', ')}.`);
+    const formats = OPENABLE_EXTENSIONS.join(', ');
+    return showNotice(t('No sabemos abrir «{name}». Formatos admitidos: {formats}.', { name: file.name, formats }));
   }
   showWorkspace(true);
   $('doc-name').textContent = file.name;
-  setStatus('loading', 'Abriendo…');
+  setStatus('loading', t('Abriendo…'));
   try {
     await ensureServiceWorker();
     await workspace.open(file);
@@ -102,27 +108,27 @@ async function open(file, { kind } = {}) {
     workspace.close();
     showWorkspace(false);
     setStatus('error');
-    showNotice(`No se pudo abrir «${file.name}». ${error.message}`);
+    showNotice(t('No se pudo abrir «{name}». {reason}', { name: file.name, reason: error.message }));
   }
 }
 
 async function openNew(kind) {
   const { template, name } = NEW_DOCUMENTS[kind];
-  const response = await fetch(`${ONLYOFFICE_URL}document-templates/new/es-ES/${template}`);
+  const response = await fetch(`${ONLYOFFICE_URL}document-templates/new/${NEW_DOCUMENTS_LOCALE}/${template}`);
   await open({ name, data: new Uint8Array(await response.arrayBuffer()), handle: null }, { kind });
 }
 
 async function save(options) {
-  setStatus('saving', 'Guardando…');
+  setStatus('saving', t('Guardando…'));
   const format = saveTypeFor(extensionOf(workspace.name));
   try {
     const saved = await workspace.save(options);
-    setStatus('ready', saved ? 'Guardado' : '');
+    setStatus('ready', saved ? t('Guardado') : '');
     if (saved) count('save', format);
   } catch (error) {
     console.error(error);
     failed('save', error);
-    setStatus('error', `No se pudo guardar: ${error.message}`);
+    setStatus('error', t('No se pudo guardar: {reason}', { reason: error.message }));
     // Let them try again: the document is still open and intact.
     for (const id of ['save', 'save-as', 'pdf']) $(id).disabled = false;
     throw error;
@@ -137,7 +143,7 @@ async function exportPdf() {
     if (error.superseded) return;
     console.error(error);
     failed('pdf', error);
-    setStatus('error', `No se pudo crear el PDF: ${error.message}`);
+    setStatus('error', t('No se pudo crear el PDF: {reason}', { reason: error.message }));
     for (const id of ['save', 'save-as', 'pdf']) $(id).disabled = false;
   }
 }
@@ -148,14 +154,14 @@ async function switchTheme() {
   setTheme(currentTheme() === 'dark' ? 'light' : 'dark');
   renderTheme();
   if (!workspace.isOpen) return;
-  setStatus('loading', 'Cambiando el tema…');
+  setStatus('loading', t('Cambiando el tema…'));
   try {
     await workspace.reload();
     setStatus('ready');
   } catch (error) {
     console.error(error);
     failed('theme', error);
-    setStatus('error', `No se pudo cambiar el tema: ${error.message}`);
+    setStatus('error', t('No se pudo cambiar el tema: {reason}', { reason: error.message }));
   }
 }
 

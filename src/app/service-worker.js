@@ -1,9 +1,11 @@
 // Registers sw.js and waits until it controls this page: the editor iframe
 // must not be created before that, or its requests would reach the network.
 
+import { t } from './i18n.js';
+
 export async function ensureServiceWorker() {
   if (!('serviceWorker' in navigator)) {
-    throw new Error('Este navegador no admite service workers, necesarios para editar sin servidor.');
+    throw new Error(t('Este navegador no admite service workers, necesarios para editar sin servidor.'));
   }
 
   await navigator.serviceWorker.register('/sw.js', { scope: '/' });

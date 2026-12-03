@@ -15,9 +15,11 @@
 - /onlyoffice/web-apps/apps/*/embed/
 - /onlyoffice/web-apps/apps/*/forms/
 
-# Blank documents come from new/es-ES only; the samples are for our tests.
+# Blank documents come from the locales of the site (NEW_DOCUMENTS_LOCALE in
+# src/app/file-types.js); the samples are for our tests.
 - /onlyoffice/document-templates/sample/
 + /onlyoffice/document-templates/new/es-ES/
++ /onlyoffice/document-templates/new/en-US/
 - /onlyoffice/document-templates/new/*
 
 # Spelling dictionaries: 220 MB for 47 languages. Kept: the languages of Spain

@@ -1,0 +1,133 @@
+<!doctype html>
+<!--
+  Brand and texts of the home page in English, served at /en/.
+  © 2026 OfficeLocal. All rights reserved: this file is NOT distributed under
+  the AGPL (see ../AVISO.md).
+
+  Same format as ../portada.html. Pages of its own would go in paginas/.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="application-name" content="OfficeLocal">
+  <link rel="canonical" href="https://officelocal.app/en/">
+  <title>OfficeLocal: free online Word, Excel and PowerPoint editor, no sign-up</title>
+  <meta name="description" content="Open, edit and save Word, Excel and PowerPoint documents in your browser. Free, no sign-up and no uploads: your files never leave your device.">
+  <meta property="og:site_name" content="OfficeLocal">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="/brand/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "OfficeLocal",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any with a current browser",
+    "browserRequirements": "Requires JavaScript and WebAssembly",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "featureList": [
+      "Text document editor (.docx, .odt, .doc)",
+      "Spreadsheet editor (.xlsx, .ods, .xls, .csv)",
+      "Presentation editor (.pptx, .odp, .ppt)",
+      "PDF export",
+      "Works offline after the first use",
+      "Files are not uploaded to any server"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <template data-slot="marca">
+    <img src="/brand/logo.svg" alt="">
+    <span>OfficeLocal</span>
+  </template>
+
+  <template data-slot="hero">
+    <h1>Word, Excel and PowerPoint in your browser, with nothing uploaded to the cloud</h1>
+    <p>
+      Open, edit and save your documents without installing anything and without creating an account.
+      Your files never leave your device: everything happens inside this tab.
+    </p>
+  </template>
+
+  <template data-slot="secciones">
+    <section class="features">
+      <article>
+        <h2>Private for real</h2>
+        <p>
+          There is no server here to receive your documents. The file is opened and converted in your
+          own browser: we do not see it and we do not keep it. No cookies and no trackers: we only
+          count, without knowing who you are, how much the site is used and what fails.
+        </p>
+      </article>
+      <article>
+        <h2>Works with what you already use</h2>
+        <p>
+          Open and save .docx, .xlsx and .pptx, and OpenDocument too (.odt, .ods, .odp).
+          It reads the old Office formats, .csv and .txt, and exports to PDF.
+        </p>
+      </article>
+      <article>
+        <h2>Free and open source</h2>
+        <p>
+          No sign-up, no ads and no paid version. The editor is ONLYOFFICE Docs, and the code of this
+          site is free software that <a data-source-link rel="noopener">anyone can inspect</a>.
+        </p>
+      </article>
+    </section>
+
+    <section class="faq">
+      <h2>Frequently asked questions</h2>
+
+      <h3>Is it really free, with no sign-up?</h3>
+      <p>
+        Yes. There is no account to create, no trial period, no paid version and no ads. You come in,
+        open or create a document, and work.
+      </p>
+
+      <h3>Where are my documents saved?</h3>
+      <p>
+        On your device, wherever you choose. In Chrome and Edge they are saved straight onto the file
+        on your disk; in Firefox and Safari a copy is downloaded. There is no cloud storage: we do not
+        have your files.
+      </p>
+
+      <h3>Does it work offline?</h3>
+      <p>
+        Yes, after the first time. What you have already used while online (the text editor, for
+        example) keeps working without a connection: you can create, edit and save documents.
+      </p>
+
+      <h3>Is this Microsoft Office?</h3>
+      <p>
+        No. It is an independent editor, based on ONLYOFFICE Docs, that reads and writes the same file
+        formats as Word, Excel and PowerPoint. It is not affiliated with Microsoft.
+      </p>
+
+      <h3>Can I edit a document with someone else at the same time?</h3>
+      <p>
+        No. Precisely because your files do not go through any server, there is no shared editing and
+        there are no links to share. It is an editor for working on your own files.
+      </p>
+
+      <h3>Which languages is it available in?</h3>
+      <p>
+        English and <a href="/" hreflang="es">Spanish</a>. The step-by-step guides of the site are
+        only in Spanish for now.
+      </p>
+    </section>
+  </template>
+
+  <template data-slot="pie">
+    <p>
+      Microsoft, Word, Excel, PowerPoint and Office are trademarks of Microsoft Corporation; this site
+      is not affiliated with or endorsed by Microsoft.
+    </p>
+    <p>© 2026 OfficeLocal. The name, the logo and the texts of this page are not part of the free code.</p>
+  </template>
+</body>
+</html>

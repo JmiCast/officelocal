@@ -67,6 +67,27 @@ test('links between pages lead somewhere and the sources of the pages are not pu
   expect((await request.get('/robots.txt')).status()).toBe(200);
 });
 
+test('the English home page is published translated and paired with the Spanish one', async ({ request }) => {
+  const english = await (await request.get('/en/')).text();
+  expect(english).toMatch(/<html lang="en"/);
+  // Written into the page: nothing is left for the browser to translate.
+  expect(english).toContain('>Open a file<');
+  expect(english).toContain('title="Close the document"');
+  expect(english).not.toContain('Abrir un archivo');
+  expect(english).not.toContain('Guardar');
+  expect(english).toMatch(/<a class="brand" href="\/en\/"/);
+
+  const spanish = await (await request.get('/')).text();
+  for (const html of [english, spanish]) {
+    expect(new URL(first(/<link rel="alternate" hreflang="es" href="([^"]+)"/, html)).pathname).toBe('/');
+    expect(new URL(first(/<link rel="alternate" hreflang="en" href="([^"]+)"/, html)).pathname).toBe('/en/');
+  }
+  // A page that exists in one language only has no alternates.
+  expect(await (await request.get('/word-online/')).text()).not.toContain('rel="alternate"');
+  // The sources of the English pages are not published either.
+  expect((await request.get('/brand/en/portada.html')).status()).toBe(404);
+});
+
 test('a page works as the app and keeps its own title', async ({ page }) => {
   const bench = new Bench(page);
   await bench.goto({ path: '/excel-online/' });

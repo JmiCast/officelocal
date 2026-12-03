@@ -1,6 +1,7 @@
 // The :) :| :( card on the landing page, after closing a document. Never after
 // the first document, at most once a day, and not for a month after an answer.
 
+import { t } from './i18n.js';
 import { sendRating } from './telemetry.js';
 
 const CLOSED_KEY = 'officelocal:documents-closed';
@@ -8,7 +9,7 @@ const SHOWN_KEY = 'officelocal:rating-shown'; // YYYY-MM-DD
 const ANSWERED_KEY = 'officelocal:rating-answered'; // YYYY-MM-DD
 const QUIET_DAYS = 30;
 const THANKS_MS = 4000;
-const QUESTIONS = { 1: '¿Qué ha fallado?', 2: '¿Qué mejorarías?' };
+const QUESTIONS = { 1: t('¿Qué ha fallado?'), 2: t('¿Qué mejorarías?') };
 
 const today = () => new Date().toISOString().slice(0, 10);
 const daysSince = (date) => (Date.now() - Date.parse(date)) / 86_400_000;

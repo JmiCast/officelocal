@@ -41,6 +41,8 @@ const APP_SHELL = [
   '/app/editor-host.js',
   '/app/file-access.js',
   '/app/file-types.js',
+  '/app/i18n.js',
+  '/app/locale-en.mjs',
   '/app/service-worker.js',
   '/app/theme.js',
   '/app/telemetry.js',

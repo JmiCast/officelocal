@@ -15,12 +15,17 @@
 <body>
   <div id="home" class="home">
     <header class="site-header">
-      <a class="brand" href="/" data-brand-slot="marca">Editor de documentos</a>
+      <a class="brand" href="/" data-brand-slot="marca" data-i18n>Editor de documentos</a>
+      <!-- The page's own language is hidden (app.css). -->
+      <nav class="languages" aria-label="Idioma">
+        <a href="/" lang="es" hreflang="es">Español</a>
+        <a href="/en/" lang="en" hreflang="en">English</a>
+      </nav>
     </header>
 
     <main>
       <section class="hero" data-brand-slot="hero">
-        <h1>Edita documentos en tu navegador</h1>
+        <h1 data-i18n>Edita documentos en tu navegador</h1>
       </section>
 
       <section class="start" aria-label="Empezar">
@@ -29,7 +34,7 @@
           <button type="button" class="icon-button rating-close" id="rating-close" title="Cerrar" aria-label="Cerrar">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
-          <p class="rating-title" id="rating-title">¿Qué tal ha ido?</p>
+          <p class="rating-title" id="rating-title" data-i18n>¿Qué tal ha ido?</p>
           <div class="faces">
             <button type="button" class="face" data-score="3" title="Bien" aria-label="Bien"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="eye" cx="9" cy="10" r="1.1"/><circle class="eye" cx="15" cy="10" r="1.1"/><path d="M8 14.5c1 1.5 2.4 2.2 4 2.2s3-.7 4-2.2"/></svg></button>
             <button type="button" class="face" data-score="2" title="Regular" aria-label="Regular"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="eye" cx="9" cy="10" r="1.1"/><circle class="eye" cx="15" cy="10" r="1.1"/><path d="M8.5 15.5h7"/></svg></button>
@@ -39,32 +44,32 @@
             <label for="rating-comment" id="rating-question"></label>
             <textarea id="rating-comment" rows="3" maxlength="1000" placeholder="Opcional"></textarea>
             <div class="form-actions">
-              <button type="button" class="button button-quiet" id="rating-skip">Omitir</button>
-              <button type="submit" class="button">Enviar</button>
+              <button type="button" class="button button-quiet" id="rating-skip" data-i18n>Omitir</button>
+              <button type="submit" class="button" data-i18n>Enviar</button>
             </div>
           </form>
-          <p class="rating-thanks" id="rating-thanks" hidden>Gracias por contárnoslo.</p>
+          <p class="rating-thanks" id="rating-thanks" hidden data-i18n>Gracias por contárnoslo.</p>
         </aside>
 
         <div class="new-documents">
           <button type="button" class="card card-word" data-new="word">
             <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="4" width="30" height="40" rx="4"/><path d="M16 15h16M16 23h16M16 31h10"/></svg>
-            <strong>Documento</strong><span>Texto, como en Word</span>
+            <strong data-i18n>Documento</strong><span data-i18n>Texto, como en Word</span>
           </button>
           <button type="button" class="card card-cell" data-new="cell">
             <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="4"/><path d="M5 19h38M5 29h38M18 8v32M31 8v32"/></svg>
-            <strong>Hoja de cálculo</strong><span>Tablas y fórmulas, como en Excel</span>
+            <strong data-i18n>Hoja de cálculo</strong><span data-i18n>Tablas y fórmulas, como en Excel</span>
           </button>
           <button type="button" class="card card-slide" data-new="slide">
             <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="26" rx="4"/><path d="M24 35v7M16 42h16M14 18h20M14 25h12"/></svg>
-            <strong>Presentación</strong><span>Diapositivas, como en PowerPoint</span>
+            <strong data-i18n>Presentación</strong><span data-i18n>Diapositivas, como en PowerPoint</span>
           </button>
         </div>
 
         <div class="open-zone" id="drop-zone">
-          <button type="button" class="button" id="open">Abrir un archivo</button>
-          <p>o arrástralo hasta aquí</p>
-          <p class="formats">Word, Excel y PowerPoint (.docx, .xlsx, .pptx, .doc, .xls, .ppt), OpenDocument (.odt, .ods, .odp), .csv y .txt</p>
+          <button type="button" class="button" id="open" data-i18n>Abrir un archivo</button>
+          <p data-i18n>o arrástralo hasta aquí</p>
+          <p class="formats" data-i18n>Word, Excel y PowerPoint (.docx, .xlsx, .pptx, .doc, .xls, .ppt), OpenDocument (.odt, .ods, .odp), .csv y .txt</p>
         </div>
 
         <p class="notice" id="notice" role="alert" hidden></p>
@@ -76,9 +81,10 @@
 
     <footer class="site-footer">
       <p>
-        Editor basado en <a href="https://github.com/ONLYOFFICE/DocumentServer" rel="noopener">ONLYOFFICE Docs</a>,
+        <span data-i18n>Editor basado en</span>
+        <a href="https://github.com/ONLYOFFICE/DocumentServer" rel="noopener">ONLYOFFICE Docs</a><span data-i18n>,
         software libre con licencia AGPL-3.0. ONLYOFFICE es una marca de Ascensio System SIA; este sitio no
-        está afiliado a esa empresa ni cuenta con su respaldo.
+        está afiliado a esa empresa ni cuenta con su respaldo.</span>
       </p>
       <div data-brand-slot="pie"></div>
     </footer>
@@ -92,12 +98,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
       </button>
       <span class="doc-name" id="doc-name"></span>
-      <span class="doc-dirty" id="doc-dirty" hidden>Cambios sin guardar</span>
+      <span class="doc-dirty" id="doc-dirty" hidden data-i18n>Cambios sin guardar</span>
       <!-- `data-state` (idle | loading | ready | saving | error) is what the smoke tests wait on. -->
       <span class="status" id="status" role="status" data-state="idle"></span>
-      <button type="button" class="button" id="save">Guardar</button>
-      <button type="button" class="button button-quiet" id="save-as">Guardar como…</button>
-      <button type="button" class="button button-quiet" id="pdf">Descargar PDF</button>
+      <button type="button" class="button" id="save" data-i18n>Guardar</button>
+      <button type="button" class="button button-quiet" id="save-as" data-i18n>Guardar como…</button>
+      <button type="button" class="button button-quiet" id="pdf" data-i18n>Descargar PDF</button>
       <button type="button" class="icon-button" id="report" title="Reportar un problema" aria-label="Reportar un problema">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>
       </button>
@@ -111,19 +117,19 @@
 
   <dialog class="dialog" id="report-dialog" aria-labelledby="report-title">
     <form id="report-form" novalidate>
-      <h2 id="report-title">Reportar un problema</h2>
-      <label for="report-message">¿Qué ha pasado?</label>
+      <h2 id="report-title" data-i18n>Reportar un problema</h2>
+      <label for="report-message" data-i18n>¿Qué ha pasado?</label>
       <textarea id="report-message" rows="5" maxlength="2000" placeholder="Al guardar la hoja de cálculo sale un error y no se descarga"></textarea>
-      <label class="check"><input type="checkbox" id="report-context" checked> Adjuntar datos técnicos</label>
+      <label class="check"><input type="checkbox" id="report-context" checked> <span data-i18n>Adjuntar datos técnicos</span></label>
       <details>
-        <summary>Ver qué datos se envían</summary>
+        <summary data-i18n>Ver qué datos se envían</summary>
         <pre id="report-context-preview"></pre>
       </details>
-      <p class="hint">Nunca se envía tu documento ni su nombre.</p>
+      <p class="hint" data-i18n>Nunca se envía tu documento ni su nombre.</p>
       <p class="form-status" id="report-status" role="status"></p>
       <div class="form-actions">
-        <button type="button" class="button button-quiet" id="report-cancel">Cancelar</button>
-        <button type="submit" class="button" id="report-send">Enviar</button>
+        <button type="button" class="button button-quiet" id="report-cancel" data-i18n>Cancelar</button>
+        <button type="submit" class="button" id="report-send" data-i18n>Enviar</button>
       </div>
     </form>
   </dialog>

@@ -4,6 +4,8 @@
 // its handle so that saving overwrites it in place. Elsewhere files come from
 // an <input type="file"> and are saved as downloads.
 
+import { t } from './i18n.js';
+
 /** @typedef {{ name: string, data: Uint8Array, handle: FileSystemFileHandle | null }} LocalFile */
 
 const cancelled = (error) => error?.name === 'AbortError';
@@ -31,7 +33,7 @@ export async function pickFile(extensions) {
   if (!window.showOpenFilePicker) return pickWithInput(extensions);
   try {
     const [handle] = await window.showOpenFilePicker({
-      types: [{ description: 'Documentos', accept: { 'application/octet-stream': extensions } }],
+      types: [{ description: t('Documentos'), accept: { 'application/octet-stream': extensions } }],
     });
     return read(await handle.getFile(), handle);
   } catch (error) {

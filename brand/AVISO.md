@@ -1,7 +1,7 @@
 # Marca y contenidos — todos los derechos reservados
 
 El contenido de esta carpeta (nombre del producto, logotipo, iconos de la
-aplicación y textos de la portada y de las demás páginas) **no** se distribuye bajo la AGPL-3.0 que
+aplicación y textos de la portada y de las demás páginas, en cualquier idioma) **no** se distribuye bajo la AGPL-3.0 que
 cubre el resto del repositorio.
 
 © 2026 OfficeLocal. Todos los derechos reservados.

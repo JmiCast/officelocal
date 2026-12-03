@@ -10,8 +10,9 @@ const absolute = (url, origin) => new URL(url, origin).href;
  * @param {object} page  { title, description, path }
  * @param {object} brand  see brand.mjs
  * @param {string} canonicalPath  the address search engines should keep for this page
+ * @param {{ lang: string, path: string }[]} alternates  the same page in each language, itself included
  */
-export function writeHead(html, page, brand, canonicalPath = page.path) {
+export function writeHead(html, page, brand, canonicalPath = page.path, alternates = []) {
   const url = brand.origin + canonicalPath;
   let result = html;
   if (page.title) result = replaceOnce(result, /<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(page.title)}</title>`);
@@ -21,6 +22,7 @@ export function writeHead(html, page, brand, canonicalPath = page.path) {
 
   const tags = [
     `<link rel="canonical" href="${url}">`,
+    ...alternates.map(({ lang, path }) => `<link rel="alternate" hreflang="${lang}" href="${brand.origin}${path}">`),
     brand.name && `<meta name="application-name" content="${escapeHtml(brand.name)}">`,
     '<meta property="og:type" content="website">',
     `<meta property="og:url" content="${url}">`,
