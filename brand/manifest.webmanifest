@@ -1,0 +1,33 @@
+{
+  "name": "OfficeLocal",
+  "short_name": "OfficeLocal",
+  "description": "Word, Excel y PowerPoint en tu navegador, sin subir nada.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#2456c9",
+  "icons": [
+    { "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/brand/logo.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "file_handlers": [
+    {
+      "action": "/",
+      "accept": {
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"],
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation": [".pptx"],
+        "application/vnd.oasis.opendocument.text": [".odt"],
+        "application/vnd.oasis.opendocument.spreadsheet": [".ods"],
+        "application/vnd.oasis.opendocument.presentation": [".odp"],
+        "application/msword": [".doc"],
+        "application/vnd.ms-excel": [".xls"],
+        "application/vnd.ms-powerpoint": [".ppt"],
+        "text/csv": [".csv"]
+      }
+    }
+  ]
+}

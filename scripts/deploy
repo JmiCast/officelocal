@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Uploads dist/ to the hosting over SFTP. Run from the host; needs only Docker,
+# dist/ built (scripts/build) and deploy/ionos.env (see ionos.env.example).
+#
+# Only adds and replaces files; nothing is deleted on the server, so an editor
+# someone has open keeps finding the vendor version it was loaded with.
+
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+[ -f deploy/ionos.env ] || { echo "deploy/ionos.env is missing (copy deploy/ionos.env.example)" >&2; exit 1; }
+[ -f dist/index.html ] || { echo "dist/ is missing: run scripts/build first" >&2; exit 1; }
+
+docker compose --profile tools build --quiet tools
+docker compose --profile tools run --rm tools scripts/deploy-upload.sh

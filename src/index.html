@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editor de documentos en el navegador</title>
+  <meta name="description" content="Abre, edita y guarda documentos de Word, Excel y PowerPoint en el navegador. Sin instalar nada y sin que tus archivos salgan de tu equipo.">
+  <link rel="stylesheet" href="/app.css">
+  <!-- Marca: nombre, colores y textos de la portada viven en /brand (no son AGPL). -->
+  <link rel="stylesheet" href="/brand/marca.css">
+  <link rel="icon" href="/brand/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="/brand/manifest.webmanifest">
+  <meta name="theme-color" content="#2456c9">
+</head>
+<body>
+  <div id="home" class="home">
+    <header class="site-header">
+      <a class="brand" href="/" data-brand-slot="marca">Editor de documentos</a>
+    </header>
+
+    <main>
+      <section class="hero" data-brand-slot="hero">
+        <h1>Edita documentos en tu navegador</h1>
+      </section>
+
+      <section class="start" aria-label="Empezar">
+        <!-- After closing a document: app/rating.js decides when. -->
+        <aside class="rating" id="rating" aria-labelledby="rating-title" hidden>
+          <button type="button" class="icon-button rating-close" id="rating-close" title="Cerrar" aria-label="Cerrar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+          <p class="rating-title" id="rating-title">¿Qué tal ha ido?</p>
+          <div class="faces">
+            <button type="button" class="face" data-score="3" title="Bien" aria-label="Bien"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="eye" cx="9" cy="10" r="1.1"/><circle class="eye" cx="15" cy="10" r="1.1"/><path d="M8 14.5c1 1.5 2.4 2.2 4 2.2s3-.7 4-2.2"/></svg></button>
+            <button type="button" class="face" data-score="2" title="Regular" aria-label="Regular"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="eye" cx="9" cy="10" r="1.1"/><circle class="eye" cx="15" cy="10" r="1.1"/><path d="M8.5 15.5h7"/></svg></button>
+            <button type="button" class="face" data-score="1" title="Mal" aria-label="Mal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="eye" cx="9" cy="10" r="1.1"/><circle class="eye" cx="15" cy="10" r="1.1"/><path d="M8 16.5c1-1.5 2.4-2.2 4-2.2s3 .7 4 2.2"/></svg></button>
+          </div>
+          <form class="rating-form" id="rating-form" hidden>
+            <label for="rating-comment" id="rating-question"></label>
+            <textarea id="rating-comment" rows="3" maxlength="1000" placeholder="Opcional"></textarea>
+            <div class="form-actions">
+              <button type="button" class="button button-quiet" id="rating-skip">Omitir</button>
+              <button type="submit" class="button">Enviar</button>
+            </div>
+          </form>
+          <p class="rating-thanks" id="rating-thanks" hidden>Gracias por contárnoslo.</p>
+        </aside>
+
+        <div class="new-documents">
+          <button type="button" class="card card-word" data-new="word">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="4" width="30" height="40" rx="4"/><path d="M16 15h16M16 23h16M16 31h10"/></svg>
+            <strong>Documento</strong><span>Texto, como en Word</span>
+          </button>
+          <button type="button" class="card card-cell" data-new="cell">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="4"/><path d="M5 19h38M5 29h38M18 8v32M31 8v32"/></svg>
+            <strong>Hoja de cálculo</strong><span>Tablas y fórmulas, como en Excel</span>
+          </button>
+          <button type="button" class="card card-slide" data-new="slide">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="26" rx="4"/><path d="M24 35v7M16 42h16M14 18h20M14 25h12"/></svg>
+            <strong>Presentación</strong><span>Diapositivas, como en PowerPoint</span>
+          </button>
+        </div>
+
+        <div class="open-zone" id="drop-zone">
+          <button type="button" class="button" id="open">Abrir un archivo</button>
+          <p>o arrástralo hasta aquí</p>
+          <p class="formats">Word, Excel y PowerPoint (.docx, .xlsx, .pptx, .doc, .xls, .ppt), OpenDocument (.odt, .ods, .odp), .csv y .txt</p>
+        </div>
+
+        <p class="notice" id="notice" role="alert" hidden></p>
+      </section>
+
+      <div data-brand-slot="secciones"></div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Editor basado en <a href="https://github.com/ONLYOFFICE/DocumentServer" rel="noopener">ONLYOFFICE Docs</a>,
+        software libre con licencia AGPL-3.0. ONLYOFFICE es una marca de Ascensio System SIA; este sitio no
+        está afiliado a esa empresa ni cuenta con su respaldo.
+      </p>
+      <div data-brand-slot="pie"></div>
+    </footer>
+  </div>
+
+  <div id="workspace" class="workspace" hidden>
+    <header class="doc-bar">
+      <!-- Same as the back arrow: closes the document and returns to the landing page. -->
+      <button type="button" class="doc-brand" id="brand-home" data-brand-slot="marca" title="Cerrar el documento"></button>
+      <button type="button" class="icon-button" id="close" title="Cerrar el documento" aria-label="Cerrar el documento">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <span class="doc-name" id="doc-name"></span>
+      <span class="doc-dirty" id="doc-dirty" hidden>Cambios sin guardar</span>
+      <!-- `data-state` (idle | loading | ready | saving | error) is what the smoke tests wait on. -->
+      <span class="status" id="status" role="status" data-state="idle"></span>
+      <button type="button" class="button" id="save">Guardar</button>
+      <button type="button" class="button button-quiet" id="save-as">Guardar como…</button>
+      <button type="button" class="button button-quiet" id="pdf">Descargar PDF</button>
+      <button type="button" class="icon-button" id="report" title="Reportar un problema" aria-label="Reportar un problema">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>
+      </button>
+      <button type="button" class="icon-button" id="theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </header>
+    <div class="editor-area" id="editor-area"></div>
+  </div>
+
+  <dialog class="dialog" id="report-dialog" aria-labelledby="report-title">
+    <form id="report-form" novalidate>
+      <h2 id="report-title">Reportar un problema</h2>
+      <label for="report-message">¿Qué ha pasado?</label>
+      <textarea id="report-message" rows="5" maxlength="2000" placeholder="Al guardar la hoja de cálculo sale un error y no se descarga"></textarea>
+      <label class="check"><input type="checkbox" id="report-context" checked> Adjuntar datos técnicos</label>
+      <details>
+        <summary>Ver qué datos se envían</summary>
+        <pre id="report-context-preview"></pre>
+      </details>
+      <p class="hint">Nunca se envía tu documento ni su nombre.</p>
+      <p class="form-status" id="report-status" role="status"></p>
+      <div class="form-actions">
+        <button type="button" class="button button-quiet" id="report-cancel">Cancelar</button>
+        <button type="submit" class="button" id="report-send">Enviar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/vendor-info.js"></script>
+  <script type="module" src="/app/main.js"></script>
+</body>
+</html>

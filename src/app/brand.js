@@ -1,0 +1,28 @@
+// Puts the brand (name, logo, landing texts) into the page.
+//
+// The brand is not part of this code: it lives in /brand as an HTML file of
+// <template data-slot="..."> elements, each replacing the content of every
+// element with the same `data-brand-slot`. Without it the page keeps its
+// neutral defaults.
+
+const BRAND_URL = '/brand/portada.html';
+
+/** @returns {Promise<string | null>} the product name, if there is a brand */
+export async function applyBrand() {
+  let source;
+  try {
+    const response = await fetch(BRAND_URL);
+    if (!response.ok) return null;
+    source = await response.text();
+  } catch {
+    return null;
+  }
+
+  const brand = new DOMParser().parseFromString(source, 'text/html');
+  for (const template of brand.querySelectorAll('template[data-slot]')) {
+    for (const slot of document.querySelectorAll(`[data-brand-slot="${template.dataset.slot}"]`)) {
+      slot.replaceChildren(document.importNode(template.content, true));
+    }
+  }
+  return brand.querySelector('meta[name="application-name"]')?.content ?? null;
+}

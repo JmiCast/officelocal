@@ -1,0 +1,59 @@
+<!doctype html>
+<!--
+  Marca y textos de la portada. © 2026 OfficeLocal. Todos los derechos
+  reservados: este fichero NO se distribuye bajo la AGPL (ver AVISO.md).
+
+  La aplicación (src/app/brand.js) copia cada <template data-slot="x"> dentro
+  del elemento de la página que tiene data-brand-slot="x".
+-->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="application-name" content="OfficeLocal">
+</head>
+<body>
+  <template data-slot="marca">
+    <img src="/brand/logo.svg" alt="">
+    <span>OfficeLocal</span>
+  </template>
+
+  <template data-slot="hero">
+    <h1>Word, Excel y PowerPoint en tu navegador, sin subir nada a la nube</h1>
+    <p>
+      Abre, edita y guarda tus documentos sin instalar nada y sin crear una cuenta.
+      Tus archivos no salen de tu equipo: todo ocurre dentro de esta pestaña.
+    </p>
+  </template>
+
+  <template data-slot="secciones">
+    <section class="features">
+      <article>
+        <h2>Privado de verdad</h2>
+        <p>
+          Aquí no hay un servidor que reciba tus documentos. El archivo se abre y se convierte
+          en tu propio navegador: no lo vemos y no lo guardamos. Sin cookies ni rastreadores: solo
+          contamos, sin saber quién eres, cuánto se usa y qué falla.
+        </p>
+      </article>
+      <article>
+        <h2>Compatible con lo que ya usas</h2>
+        <p>
+          Abre y guarda .docx, .xlsx y .pptx, y también OpenDocument (.odt, .ods, .odp).
+          Lee los formatos antiguos de Office, .csv y .txt, y exporta a PDF.
+        </p>
+      </article>
+      <article>
+        <h2>Gratis y de código abierto</h2>
+        <p>
+          Sin registro, sin anuncios y sin versión de pago. El editor es ONLYOFFICE Docs
+          y el código de este sitio es libre y <a data-source-link rel="noopener">cualquiera puede revisarlo</a>.
+        </p>
+      </article>
+    </section>
+  </template>
+
+  <template data-slot="pie">
+    <p>© 2026 OfficeLocal. El nombre, el logotipo y los textos de esta página no forman parte del código libre.</p>
+  </template>
+</body>
+</html>

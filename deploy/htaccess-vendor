@@ -1,0 +1,36 @@
+# ONLYOFFICE y x2t. scripts/build lo copia a dist/v/.htaccess.
+#
+# Todo lo que cuelga de aquí vive bajo /v/<id>/, donde <id> son las versiones
+# fijadas: un fichero nunca cambia de contenido sin cambiar de URL.
+
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>
+
+# Las fuentes web de ONLYOFFICE no tienen extensión (000, 001...). Con un tipo
+# declarado, Apache y Cloudflare las comprimen.
+<FilesMatch "^[0-9]+$">
+  ForceType font/ttf
+</FilesMatch>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE font/ttf
+</IfModule>
+
+# x2t.wasm va precomprimido con brotli (40 MB -> 7 MB) junto al original.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Imprescindible en IONOS: sin él, la ruta reescrita se resuelve contra el
+  # directorio físico del hosting, que no coincide con su DocumentRoot, y da 404.
+  RewriteBase /v/
+  RewriteCond %{HTTP:Accept-Encoding} \bbr\b
+  RewriteCond %{REQUEST_FILENAME}.br -f
+  RewriteRule ^(.+)\.wasm$ $1.wasm.br [L]
+</IfModule>
+<FilesMatch "\.wasm\.br$">
+  ForceType application/wasm
+  Header set Content-Encoding br
+  Header append Vary Accept-Encoding
+  # Que nadie lo vuelva a comprimir.
+  SetEnv no-gzip 1
+  SetEnv no-brotli 1
+</FilesMatch>

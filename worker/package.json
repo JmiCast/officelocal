@@ -1,0 +1,13 @@
+{
+  "name": "officelocal-api",
+  "private": true,
+  "description": "Anonymous usage counters, ratings and problem reports for the site (Cloudflare Worker + D1).",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply DB --local && wrangler dev --local --ip 0.0.0.0 --port 8787 --var ALLOWED_ORIGINS:http://localhost:8080,http://localhost",
+    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.170.0"
+  }
+}

@@ -1,0 +1,42 @@
+# Checks a build before uploading it: dist/ served the way the hosting will
+# serve it (static files and their .htaccess, nothing else), plus the smoke
+# tests that need nothing outside dist/.
+#
+#   scripts/build
+#   docker compose -f compose.dist.yaml up -d dist      http://localhost:8081
+#   docker compose -f compose.dist.yaml --profile test run --rm test
+#
+# A project of its own on purpose: with Compose 2.13, a second long-lived
+# container in the main project stops `network_mode: service:web` from
+# resolving there ("network service:web not found").
+name: onlineoffice-dist
+
+services:
+  dist:
+    image: httpd:2.4-alpine
+    ports:
+      - "127.0.0.1:8081:80"
+    volumes:
+      - ./docker/httpd-dist.conf:/usr/local/apache2/conf/httpd.conf:ro
+      - ./dist:/srv/dist:ro
+
+  test:
+    build:
+      context: docker
+      dockerfile: test.Dockerfile
+    profiles: [test]
+    depends_on: [dist]
+    # http://localhost: service workers only run in a secure context.
+    network_mode: service:dist
+    environment:
+      BASE_URL: http://localhost
+      TARGET: dist
+    volumes:
+      - ./tests:/repo/tests
+      - test-node-modules:/repo/tests/node_modules
+    working_dir: /repo/tests
+    ipc: host
+    command: npx playwright test deploy roundtrip shell offline pdf
+
+volumes:
+  test-node-modules:

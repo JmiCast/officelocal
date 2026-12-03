@@ -1,0 +1,28 @@
+# The site's small API: anonymous usage counters, ratings and problem reports.
+# It answers /api/* on the site's own domain, so the page never talks to
+# another origin (the CSP forbids it anyway).
+name = "officelocal-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+routes = [
+  { pattern = "officelocal.app/api/*", zone_name = "officelocal.app" },
+  { pattern = "www.officelocal.app/api/*", zone_name = "officelocal.app" },
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "officelocal"
+# TODO: set when the database is created (`wrangler d1 create officelocal`,
+# see worker/README.md). Local development does not need it.
+database_id = "a83b9dcc-2a3d-4ba0-a643-128737a25bb8"
+
+# Daily clean-up of old reports (src/retention.js).
+[triggers]
+crons = ["17 3 * * *"]
+
+[vars]
+ALLOWED_ORIGINS = "https://officelocal.app,https://www.officelocal.app"
+# Secrets, set in the Cloudflare dashboard (never in this file):
+#   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID

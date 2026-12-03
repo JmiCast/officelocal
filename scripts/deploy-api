@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Deploys the API (worker/) to Cloudflare: applies the D1 migrations and
+# publishes the Worker on officelocal.app/api/*. Run from the host; needs only
+# Docker and deploy/cloudflare.env (see cloudflare.env.example).
+#
+# The first run also creates the D1 database and writes its id into
+# worker/wrangler.toml (commit that change).
+
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+[ -f deploy/cloudflare.env ] || { echo "deploy/cloudflare.env is missing (copy deploy/cloudflare.env.example)" >&2; exit 1; }
+set -a; . deploy/cloudflare.env; set +a
+: "${CLOUDFLARE_API_TOKEN:?}" "${CLOUDFLARE_ACCOUNT_ID:?}"
+
+run() {
+  docker compose -f compose.api.yaml run --rm --no-deps \
+    -e CLOUDFLARE_API_TOKEN -e CLOUDFLARE_ACCOUNT_ID api sh -c "npm ci --no-audit --no-fund >/dev/null && $1"
+}
+
+docker compose -f compose.api.yaml build --quiet api
+
+PLACEHOLDER=00000000-0000-0000-0000-000000000000
+if grep -q "$PLACEHOLDER" worker/wrangler.toml; then
+  echo "==> creating the D1 database"
+  id=$(run "npx wrangler d1 create officelocal" | grep -oE '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' | head -1)
+  [ -n "$id" ] || { echo "could not read the new database id" >&2; exit 1; }
+  sed -i.bak "s/$PLACEHOLDER/$id/" worker/wrangler.toml && rm worker/wrangler.toml.bak
+  echo "    database_id = $id (written to worker/wrangler.toml)"
+fi
+
+echo "==> migrations and deploy"
+run "npx wrangler d1 migrations apply DB --remote && npx wrangler deploy"

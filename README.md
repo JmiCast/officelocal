@@ -1,0 +1,124 @@
+# OfficeLocal
+
+Editor de documentos, hojas de cálculo y presentaciones que funciona **entero
+en el navegador**. Es una web estática: no hay servidor de documentos y ningún
+fichero sale de tu equipo.
+
+Está basado en [ONLYOFFICE Docs](https://github.com/ONLYOFFICE/DocumentServer),
+que se usa **sin modificar**. Lo propio de este proyecto es la capa que hace
+creer al editor que habla con un servidor y que convierte los ficheros en local
+con x2t compilado a WebAssembly.
+
+> Proyecto independiente, sin afiliación ni respaldo de Ascensio System SIA.
+> ONLYOFFICE es una marca de sus respectivos titulares.
+
+## Estado
+
+En producción en <https://officelocal.app>. Funciona con el editor oficial sin
+modificar y sin servidor:
+
+- Crear, abrir, editar y guardar documentos, hojas de cálculo y presentaciones
+  (`.docx`, `.xlsx`, `.pptx`, `.odt`, `.ods`, `.odp`).
+- Abrir `.doc`, `.xls`, `.ppt`, `.csv` y `.txt` (se guardan en el formato moderno).
+- Exportar a PDF.
+- Guardar sobre el propio fichero en los navegadores con File System Access
+  API (Chrome, Edge); en el resto, descarga.
+- Uso sin conexión de lo que ya se haya abierto una vez, e instalación como aplicación.
+
+### Limitaciones conocidas
+
+Casi todas vienen del x2t que se usa hoy, el que compila CryptPad, que no lleva
+ICU. Compilar uno propio es el siguiente paso.
+
+- `.csv` y `.txt` se abren, pero se guardan como `.xlsx` y `.docx`: al
+  escribirlos x2t pierde los caracteres que no caben en un byte.
+- `.rtf` no se ofrece: los acentos de los RTF de Word se pierden al leer.
+- No se escriben `.doc`, `.xls`, `.ppt`, `.html`, `.epub` ni PDF/A.
+- Pegar o insertar imágenes por URL no está implementado.
+- Probado sobre todo en Chromium. Firefox y Safari no tienen File System
+  Access API: descargan el fichero en lugar de sobrescribirlo.
+
+## Desarrollo
+
+Solo hace falta Docker. Nada se instala en el equipo.
+
+Descargar ONLYOFFICE y x2t en la versión fijada en `versions.env` (unos 610 MB
+de descarga la primera vez; queda en `vendor/`, que no se sube al repositorio):
+
+```bash
+scripts/update
+```
+
+Levantar el servidor local en <http://localhost:8080>:
+
+```bash
+docker compose up -d web
+```
+
+Levantar también el API (contadores, valoraciones y reportes; opcional, sin él
+la web funciona igual y sus pruebas se saltan):
+
+```bash
+docker compose -f compose.api.yaml up -d api
+```
+
+Pasar las pruebas de humo:
+
+```bash
+docker compose --profile test run --rm test
+```
+
+Construir la carpeta que se sube al hosting y probarla tal como se servirá
+(detalles en [deploy/README.md](deploy/README.md)):
+
+```bash
+scripts/build
+```
+
+```bash
+docker compose -f compose.dist.yaml --profile test run --rm test
+```
+
+### Actualizar ONLYOFFICE
+
+1. Cambiar `ONLYOFFICE_VERSION` (y `X2T_WASM_VERSION` si procede) en `versions.env`.
+2. `scripts/update`
+3. Pasar las pruebas de humo.
+
+## Estructura
+
+| Carpeta | Contenido |
+|---|---|
+| `src/sw.js` | Service worker: la frontera de red del servidor emulado |
+| `src/server/` | El servidor de documentos emulado (protocolo del editor, en la página) |
+| `src/editor-frame/` | Sustituto local del cliente socket.io que carga el editor |
+| `src/x2t/` | Conversor x2t (WebAssembly) en un Web Worker |
+| `src/app/` | Portada, barra del editor, ficheros del usuario y arranque del editor con la API pública `DocsAPI` |
+| `deploy/` | `.htaccess` para el hosting, recorte de vendor y notas de despliegue |
+| `worker/` | API del sitio: contadores, valoraciones y reportes (Cloudflare Worker + D1) |
+| `tests/` | Pruebas de humo (Playwright en contenedor) |
+| `brand/` | Marca y textos de la portada (derechos reservados, ver `brand/AVISO.md`) |
+| `scripts/` | Descarga y actualización de los binarios de terceros |
+| `docker/` | Contenedores de desarrollo, herramientas y pruebas |
+| `tests/` | Pruebas de humo con Playwright |
+| `patches/` | Parches sobre ONLYOFFICE. Vacío a propósito |
+| `deploy/` | Configuración para el hosting |
+| `vendor/` | ONLYOFFICE y x2t descargados (no versionado) |
+
+## Privacidad
+
+Los documentos no salen del navegador. Sin analítica de terceros, sin CDNs
+externos y sin peticiones a otros dominios: la CSP del sitio lo impide. Las
+funciones de ONLYOFFICE que llaman fuera (complementos de IA, comprobación de
+actualizaciones, etc.) están desactivadas.
+
+Lo único que la web envía es a su propio dominio (`/api`): contadores de uso
+anónimos, los fallos de la aplicación, y las valoraciones y reportes que el
+usuario decida mandar. Nunca el documento ni su nombre. Detalle en
+[worker/README.md](worker/README.md).
+
+## Licencia
+
+El código es [AGPL-3.0](LICENSE). Las atribuciones de terceros están en
+[NOTICE](NOTICE). La marca y los textos de `brand/` no forman parte de esa
+licencia.

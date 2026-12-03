@@ -1,0 +1,23 @@
+# The site's API (worker/) on http://localhost:8787, with a local D1 database.
+# Its own project: Compose 2.13 breaks `network_mode: service:web` in the main
+# project when it has another long-lived container (see compose.dist.yaml).
+#   docker compose -f compose.api.yaml up -d api
+name: onlineoffice-api
+
+services:
+  api:
+    build:
+      context: docker
+      dockerfile: api.Dockerfile
+    working_dir: /repo/worker
+    command: sh -c "npm ci --no-audit --no-fund && npm run dev"
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - ./worker:/repo/worker
+      - api-node-modules:/repo/worker/node_modules
+      - api-state:/repo/worker/.wrangler
+
+volumes:
+  api-node-modules:
+  api-state:

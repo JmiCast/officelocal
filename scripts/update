@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Brings vendor/ in line with versions.env. Run from the host; needs only Docker.
+#
+#   scripts/update            download/extract what changed
+#   FORCE=1 scripts/update    re-extract even if the version did not change
+
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+docker compose --profile tools build --quiet tools
+docker compose --profile tools run --rm -e FORCE="${FORCE:-0}" tools \
+  bash -c 'scripts/fetch-onlyoffice.sh && scripts/fetch-x2t.sh && scripts/write-vendor-info.sh'
+
+# TODO(phase 3): build our own x2t.wasm here when ONLYOFFICE_VERSION changes.
+
+echo
+echo "Siguiente paso: docker compose --profile test run --rm test"

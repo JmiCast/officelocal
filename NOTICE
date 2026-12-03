@@ -1,0 +1,41 @@
+OfficeLocal
+Copyright (C) 2026 OfficeLocal
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License version 3 as published by
+the Free Software Foundation. See the LICENSE file.
+
+The project name, logo, domain and the texts of the landing page (the contents
+of the brand/ directory) are NOT covered by that license. See brand/AVISO.md.
+
+
+Third-party software
+====================
+
+This project loads, unmodified, the following components. They are downloaded
+by scripts/update and are not stored in this repository.
+
+ONLYOFFICE Docs (web-apps, sdkjs, core-fonts, dictionaries)
+  Copyright (C) Ascensio System SIA
+  https://github.com/ONLYOFFICE/DocumentServer
+  License: GNU AGPL v3, with additional terms under section 7 of that license
+  (retention of the original product logo and no grant of trademark rights).
+  The original ONLYOFFICE logo and copyright notices are kept as shipped.
+
+x2t compiled to WebAssembly
+  x2t is part of ONLYOFFICE core, Copyright (C) Ascensio System SIA, AGPL v3.
+  WebAssembly build published by the CryptPad project (XWiki SAS):
+  https://github.com/cryptpad/onlyoffice-x2t-wasm
+
+Fonts
+  Only the free-licensed fonts distributed in ONLYOFFICE core-fonts are used.
+  Each font keeps its own license (see the license files next to the fonts in
+  https://github.com/ONLYOFFICE/core-fonts).
+
+
+Trademarks
+==========
+
+ONLYOFFICE is a trademark of Ascensio System SIA. This project is based on
+ONLYOFFICE Docs but is not affiliated with, endorsed by or sponsored by
+Ascensio System SIA.

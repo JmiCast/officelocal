@@ -1,0 +1,42 @@
+# What scripts/build leaves out of vendor/ when it assembles dist/v/<id>/.
+# rsync filter rules ("+ keep", "- drop"; the first match wins), relative to
+# vendor/. vendor/ itself stays complete.
+#
+# Everything dropped here was checked not to be requested by the three editors
+# (tests/specs/offline.spec.js runs them from the cache alone).
+
+# Editors we do not offer.
+- /onlyoffice/web-apps/apps/pdfeditor/
+- /onlyoffice/web-apps/apps/visioeditor/
+- /onlyoffice/sdkjs/pdf/
+- /onlyoffice/sdkjs/visio/
+
+# Ways of embedding we do not use (read-only widget, form filling).
+- /onlyoffice/web-apps/apps/*/embed/
+- /onlyoffice/web-apps/apps/*/forms/
+
+# Blank documents come from new/es-ES only; the samples are for our tests.
+- /onlyoffice/document-templates/sample/
++ /onlyoffice/document-templates/new/es-ES/
+- /onlyoffice/document-templates/new/*
+
+# Spelling dictionaries: 220 MB for 47 languages. Kept: the languages of Spain
+# and Portugal, English, French, Italian and German.
++ /onlyoffice/dictionaries/es_ES/
++ /onlyoffice/dictionaries/ca_ES/
++ /onlyoffice/dictionaries/ca_ES_valencia/
++ /onlyoffice/dictionaries/gl_ES/
++ /onlyoffice/dictionaries/eu_ES/
++ /onlyoffice/dictionaries/en_US/
++ /onlyoffice/dictionaries/en_GB/
++ /onlyoffice/dictionaries/pt_PT/
++ /onlyoffice/dictionaries/pt_BR/
++ /onlyoffice/dictionaries/fr_FR/
++ /onlyoffice/dictionaries/it_IT/
++ /onlyoffice/dictionaries/de_DE/
+- /onlyoffice/dictionaries/*
+
+# Ours, not for serving.
+- /.cache/
+- /vendor-info.js
+- .version

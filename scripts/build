@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Builds dist/, the folder that gets uploaded to the hosting. Run from the
+# host; needs only Docker. vendor/ must be up to date (scripts/update).
+#
+# To try the result as it will be served:
+#   docker compose -f compose.dist.yaml up -d dist        http://localhost:8081
+#   docker compose -f compose.dist.yaml --profile test run --rm test
+
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+docker compose --profile tools build --quiet tools
+docker compose --profile tools run --rm tools scripts/build-dist.sh
+
+# Readable by the web server whatever the permissions in the working tree
+# (done here: the container cannot change them on a macOS bind mount).
+chmod -R u=rwX,go=rX dist

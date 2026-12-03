@@ -1,0 +1,33 @@
+/* Marca: colores y estilo de los textos de la portada.
+   © 2026 OfficeLocal. Todos los derechos reservados (ver AVISO.md). */
+
+:root {
+  --accent: #2456c9;
+  --page: #f4f6fb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --accent: #7ea2ff;
+    --accent-ink: #0d1220;
+    --page: #10131b;
+  }
+}
+:root[data-theme="dark"] {
+  --accent: #7ea2ff;
+  --accent-ink: #0d1220;
+  --page: #10131b;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.5rem 2rem;
+  margin-top: 3.5rem;
+  text-align: center;
+}
+.features h2 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+.features p { margin: 0; color: var(--ink-soft); }
+/* The source link reads as plain text; it only shows as a link on hover or keyboard focus. */
+.features a { color: inherit; text-decoration: none; }
+.features a:hover, .features a:focus-visible { text-decoration: underline; }

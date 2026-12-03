@@ -1,0 +1,22 @@
+# Downloaded upstream binaries (scripts/update recreates them)
+/vendor/
+
+# Build output
+/dist/
+
+# Node (only ever installed inside containers)
+node_modules/
+
+# Test artifacts
+/tests/test-results/
+/tests/playwright-report/
+
+.DS_Store
+
+# Hosting credentials (copy deploy/ionos.env.example)
+/deploy/ionos.env
+# Private working notes for the AI assistant; not part of the published source.
+/CLAUDE.md
+/worker/node_modules/
+/worker/.wrangler/
+/deploy/cloudflare.env

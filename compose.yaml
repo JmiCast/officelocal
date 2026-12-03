@@ -1,0 +1,50 @@
+name: onlineoffice
+
+services:
+  # Static dev server. Apache on purpose: production is IONOS shared hosting
+  # (Apache + .htaccess), so headers and MIME rules get exercised locally.
+  web:
+    image: httpd:2.4-alpine
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./docker/httpd-dev.conf:/usr/local/apache2/conf/httpd.conf:ro
+      - ./src:/srv/www:ro
+      - ./brand:/srv/brand:ro
+      - ./vendor:/srv/vendor:ro
+    # /api is proxied to the API on the host (compose.api.yaml).
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Toolbox for scripts/ (download and trim upstream binaries).
+  tools:
+    build:
+      context: docker
+      dockerfile: tools.Dockerfile
+    profiles: [tools]
+    env_file: versions.env
+    volumes:
+      - .:/repo
+    working_dir: /repo
+
+  # End-to-end smoke tests (Playwright). Dependencies live in a named volume,
+  # never on the host.
+  test:
+    build:
+      context: docker
+      dockerfile: test.Dockerfile
+    profiles: [test]
+    depends_on: [web]
+    # Share web's network namespace so the site is http://localhost: service
+    # workers only run in a secure context (https or localhost).
+    network_mode: service:web
+    environment:
+      BASE_URL: http://localhost
+    volumes:
+      - ./tests:/repo/tests
+      - test-node-modules:/repo/tests/node_modules
+    working_dir: /repo/tests
+    ipc: host
+
+volumes:
+  test-node-modules:
