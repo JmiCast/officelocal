@@ -29,6 +29,7 @@ const CUSTOMIZATION = {
   macros: false,
   help: false,
   feedback: false,
+  suggestFeature: false, // a link to a form on onlyoffice.com
   goback: false,
   // Save / Ctrl+S in the editor reach our server as a "force save", which we
   // turn into a save to the user's disk (onSaveRequest).
