@@ -12,7 +12,7 @@
     <h1>Abrir un CSV online, bien separado en columnas</h1>
     <p>
       Abre tu archivo .csv eligiendo el delimitador, con cada dato en su celda, y guárdalo como hoja de
-      Excel si quieres. Gratis, sin registro y sin subir tus datos a ningún servidor.
+      Excel o de nuevo como CSV. Gratis, sin registro y sin subir tus datos a ningún servidor.
     </p>
   </template>
 
@@ -24,6 +24,7 @@
         <li><strong>Elige el delimitador.</strong> Aparece la ventana «Elegir opciones de CSV», con una vista previa. En «Delimitador» selecciona el carácter que separa los datos en tu archivo: normalmente «Punto y coma» o «Coma». Si las letras con tilde se ven mal, cambia también la «Codificación».</li>
         <li><strong>Acepta.</strong> Los datos se reparten en columnas, uno por celda, listos para ordenar, filtrar o calcular.</li>
         <li><strong>Guárdalo como Excel.</strong> Al pulsar «Guardar» se crea un .xlsx con tus datos ya en columnas. Tu CSV original no se modifica.</li>
+        <li><strong>O descárgalo otra vez como CSV.</strong> Si lo necesitas en .csv después de corregirlo, en la pestaña «Archivo» elige «Descargar como» y pulsa «CSV»: puedes elegir la codificación y el delimitador del archivo nuevo.</li>
       </ol>
     </section>
 
@@ -84,10 +85,18 @@
         si sale todo junto, vuelve a abrirlo con coma.
       </p>
 
-      <h3>¿Puedo guardar los cambios en el propio CSV?</h3>
+      <h3>¿Puedo guardar los cambios en un CSV?</h3>
       <p>
-        Por ahora no: lo guardamos como .xlsx. Preferimos eso a escribir un CSV que pueda perder
-        caracteres como el símbolo del euro; es una limitación que tenemos pendiente de resolver.
+        Sí, con «Descargar como» → «CSV», en la pestaña «Archivo». Muestra un aviso y después te
+        deja elegir la «Codificación» y el «Delimitador»; las tildes, las eñes y el símbolo
+        del euro se conservan. El botón «Guardar», en cambio, crea un .xlsx: un CSV no guarda formatos,
+        fórmulas ni más de una hoja, y así no se pierde nada sin que lo sepas.
+      </p>
+
+      <h3>¿Puedo cambiar el delimitador o la codificación de un CSV?</h3>
+      <p>
+        Sí: ábrelo con el delimitador que trae y descárgalo como CSV eligiendo el que necesitas, por
+        ejemplo de punto y coma a coma, o de «Windows-1252» a «UTF-8».
       </p>
 
       <h3>¿Puedo convertir un CSV a Excel gratis?</h3>
