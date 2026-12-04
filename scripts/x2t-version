@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Prints the version of x2t that goes with the ONLYOFFICE in vendor/:
+#
+#   v10.0.0.169+1
+#   │           └ X2T_BUILD in versions.env: our own revision of the build
+#   └ tag of github.com/ONLYOFFICE/core, the exact build of sdkjs and web-apps
+#
+# The build number is not in versions.env: it is read from the package
+# (web-apps says "10.0.0-169").
+
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# shellcheck disable=SC1091
+source versions.env
+api=vendor/onlyoffice/web-apps/apps/api/documents/api.js
+build=$(grep -o "${ONLYOFFICE_VERSION//./\\.}-[0-9]\+" "$api" | head -1)
+[ -n "$build" ] || { echo "cannot read the build of ONLYOFFICE $ONLYOFFICE_VERSION from $api (run scripts/update)" >&2; exit 1; }
+echo "v${build/-/.}+${X2T_BUILD:?missing in versions.env}"

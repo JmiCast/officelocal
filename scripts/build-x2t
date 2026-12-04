@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Compiles our own x2t.wasm (with ICU data) for the ONLYOFFICE in vendor/ and
+# leaves it in x2t/dist. Run from the host; needs only Docker.
+#
+#   scripts/build-x2t             build (resumes a build that stopped half way)
+#   CLEAN=1 scripts/build-x2t     throw the build volume away first
+#   JOBS=4 scripts/build-x2t      fewer compilers at once (default 8; needs RAM)
+#
+# The first build takes about an hour and some 15 GB of Docker disk; all of it
+# lives in the volume `officelocal-x2t-work` and can be deleted afterwards:
+#
+#   docker volume rm officelocal-x2t-work
+#   docker image rm officelocal-x2t-toolchain
+#
+# What matters ends up in x2t/dist: x2t.js, x2t.wasm.br and VERSION are
+# committed; x2t.wasm is unpacked from the .br by scripts/install-x2t.sh.
+
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# shellcheck disable=SC1091
+source versions.env
+version=$(scripts/x2t-version)
+tag=${version%%+*}
+
+docker build --quiet --label officelocal.fase3=1 --tag officelocal-x2t-toolchain x2t >/dev/null
+if [ "${CLEAN:-0}" = 1 ]; then
+  docker volume rm --force officelocal-x2t-work >/dev/null
+fi
+docker volume create --label officelocal.fase3=1 officelocal-x2t-work >/dev/null
+
+echo "==> building x2t $version (core $tag), ${JOBS:-8} jobs"
+docker run --rm --label officelocal.fase3=1 \
+  --volume officelocal-x2t-work:/work \
+  --volume "$PWD/x2t":/recipe:ro \
+  --env CORE_TAG="$tag" --env JOBS="${JOBS:-8}" \
+  officelocal-x2t-toolchain bash /recipe/build.sh
+
+# Out of the volume and into the repository.
+mkdir -p x2t/dist
+docker run --rm --label officelocal.fase3=1 \
+  --volume officelocal-x2t-work:/work:ro \
+  --volume "$PWD/x2t/dist":/dist \
+  officelocal-x2t-toolchain bash -c 'cp /work/out/x2t.js /work/out/x2t.wasm /work/out/x2t.wasm.br /dist/'
+echo "$version" > x2t/dist/VERSION
+
+echo "==> x2t/dist:"
+ls -l x2t/dist

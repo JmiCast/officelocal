@@ -1,0 +1,9 @@
+{
+  "strategy": "additive",
+  "featureFilters": {
+    "cnvalias": "include",
+    "conversion_mappings": "include",
+    "stringprep": { "whitelist": ["rfc4013"] },
+    "normalization": { "whitelist": ["nfkc"] }
+  }
+}
