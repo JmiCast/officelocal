@@ -83,8 +83,9 @@
       <p>
         <span data-i18n>Editor basado en</span>
         <a href="https://github.com/ONLYOFFICE/DocumentServer" rel="noopener">ONLYOFFICE Docs</a><span data-i18n>,
-        software libre con licencia AGPL-3.0. ONLYOFFICE es una marca de Ascensio System SIA; este sitio no
-        está afiliado a esa empresa ni cuenta con su respaldo.</span>
+        de Ascensio System SIA, en una versión modificada (diciembre de 2026). Software libre con licencia
+        AGPL-3.0. ONLYOFFICE es una marca de Ascensio System SIA; este sitio no está afiliado a esa empresa
+        ni cuenta con su respaldo.</span>
       </p>
       <div data-brand-slot="pie"></div>
     </footer>
@@ -99,6 +100,8 @@
       </button>
       <span class="doc-name" id="doc-name"></span>
       <span class="doc-dirty" id="doc-dirty" hidden data-i18n>Cambios sin guardar</span>
+      <!-- The editor's own logo is hidden (editor-frame/editor.css): this names its author instead. -->
+      <a class="doc-credit" id="credit" target="_blank" rel="noopener" title="Ver la licencia de ONLYOFFICE" data-i18n>Basado en ONLYOFFICE de Ascensio System SIA · versión modificada</a>
       <!-- `data-state` (idle | loading | ready | saving | error) is what the smoke tests wait on. -->
       <span class="status" id="status" role="status" data-state="idle"></span>
       <button type="button" class="button" id="save" data-i18n>Guardar</button>

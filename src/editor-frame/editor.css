@@ -1,0 +1,4 @@
+/* Added to the editor's page by app/editor-host.js; no file of ONLYOFFICE is
+   changed. The header logo is hidden: the bar above the editor says, in
+   words, whose software this is (see NOTICE). */
+section.logo { display: none !important; }

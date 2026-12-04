@@ -20,6 +20,17 @@ function loadDocsApi() {
   return apiPromise;
 }
 
+// Our stylesheet for the editor's page (same origin). The element is created
+// in the frame's own document, once the editor's page has replaced the blank one.
+function addOurStyles(frame) {
+  frame.addEventListener('load', () => {
+    const link = frame.contentDocument.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = new URL('editor-frame/editor.css', document.baseURI).href;
+    frame.contentDocument.head.append(link);
+  }, { once: true });
+}
+
 // How long a save waits for the editor to report its pending changes.
 const SETTLE_TIMEOUT_MS = 4000;
 
@@ -142,6 +153,7 @@ export async function openEditor({ placeholderId, file, converter, onEdit, onSav
         },
       },
     });
+    addOurStyles(document.querySelector('iframe[name="frameEditor"]'));
   });
 
   ready = true;

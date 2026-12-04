@@ -22,6 +22,18 @@ test('the landing page carries the brand', async ({ page }) => {
   await page.screenshot({ path: 'test-results/shots/portada.png', fullPage: true });
 });
 
+test('the bar credits ONLYOFFICE and the editor shows no logo of its own', async ({ page }) => {
+  const bench = new Bench(page);
+  await bench.goto();
+  await bench.create('word');
+  await expect(page.locator('#credit')).toBeVisible();
+  await expect(page.locator('#credit')).toHaveText('Basado en ONLYOFFICE de Ascensio System SIA · versión modificada');
+  await expect(page.locator('#credit')).toHaveAttribute('href', /\/onlyoffice\/LICENSE\.txt$/);
+  await expect(bench.editor.locator('#toolbar')).toBeVisible();
+  await expect(bench.editor.locator('#header-logo')).toBeHidden();
+  await page.screenshot({ path: 'test-results/shots/editor.png' });
+});
+
 test('under /en/ the app and the editor are in English', async ({ page }) => {
   const bench = new Bench(page);
   await bench.goto({ path: '/en/' });

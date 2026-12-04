@@ -223,6 +223,9 @@ window.launchQueue?.setConsumer(async ({ files }) => {
   if (files.length) open(await openHandle(files[0]));
 });
 
+// The license the editor comes under, for whoever follows the credit in the bar.
+document.getElementById('credit').href = `${ONLYOFFICE_URL}LICENSE.txt`;
+
 applyBrand().then((name) => {
   productName = name;
   render();

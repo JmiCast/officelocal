@@ -19,9 +19,18 @@ repository.
 ONLYOFFICE Docs (web-apps, sdkjs, core-fonts, dictionaries)
   Copyright (C) Ascensio System SIA
   https://github.com/ONLYOFFICE/DocumentServer
-  License: GNU AGPL v3, with additional terms under section 7 of that license
-  (retention of the original product logo and no grant of trademark rights).
-  The original ONLYOFFICE logo and copyright notices are kept as shipped.
+  License: GNU AGPL v3 with additional terms under its section 7; the full
+  text is served with the editor (onlyoffice/LICENSE.txt) and linked from the
+  bar above it.
+  The files are used as distributed and their notices are kept. What is
+  served is nevertheless a MODIFIED version of ONLYOFFICE Docs, based on the
+  original ONLYOFFICE software developed by Ascensio System SIA:
+  - December 2026: the Document Server is replaced by code that runs in the
+    browser (src/), and conversions are done by the x2t build below.
+  - December 2026: the ONLYOFFICE logo in the editor's header is hidden by a
+    stylesheet of this project (src/editor-frame/editor.css). In its place
+    the bar above the editor reads "Based on ONLYOFFICE by Ascensio System
+    SIA - modified version".
 
 x2t compiled to WebAssembly (x2t/dist)
   x2t is part of ONLYOFFICE core, Copyright (C) Ascensio System SIA, AGPL v3:

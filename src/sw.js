@@ -58,6 +58,7 @@ const APP_SHELL = [
   '/x2t/x2t.worker.js',
   '/x2t/pdf-fonts.js',
   '/editor-frame/socket.io-shim.js',
+  '/editor-frame/editor.css',
   '/brand/portada.html',
   '/brand/marca.css',
   '/brand/logo.svg',
