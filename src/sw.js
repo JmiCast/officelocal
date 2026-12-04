@@ -26,6 +26,7 @@ const SERVER_ENDPOINT = /^(.*\/)(downloadas|upload|cache\/files)\/([^/]+)(?:\/(.
 const STATIC_TREE = /\/(web-apps|sdkjs|sdkjs-plugins|fonts|dictionaries)\//;
 
 const VENDOR_PATH = /^\/v\/([^/]+)\//;
+const CLIENT_SCRIPT = /\/web-apps\/apps\/.*\.js$/;
 const APP_CACHE = 'app';
 const VENDOR_CACHE_PREFIX = 'vendor-';
 
@@ -96,7 +97,8 @@ self.addEventListener('fetch', (event) => {
 
   const vendor = VENDOR_PATH.exec(url.pathname);
   if (vendor) {
-    event.respondWith(vendorFile(request, url, vendor[1]));
+    const response = vendorFile(event, url, vendor[1]);
+    event.respondWith(CLIENT_SCRIPT.test(url.pathname) ? inRequestOrder(response) : response);
     return;
   }
 
@@ -128,15 +130,38 @@ async function appFile(request) {
 // A vendor tree never changes under its id, so the path alone is the key
 // (the client adds cache-busting queries to some requests) and a 404 is as
 // final as a 200: both are remembered.
-async function vendorFile(request, url, id) {
+async function vendorFile(event, url, id) {
   const cache = await caches.open(VENDOR_CACHE_PREFIX + id);
   const key = url.origin + url.pathname;
   const cached = await cache.match(key);
   if (cached) return cached;
 
-  const response = await fetch(request);
-  if (response.status === 200 || response.status === 404) await cache.put(key, response.clone());
+  const response = await fetch(event.request);
+  // Stored on the side: the answer does not wait for the write.
+  if (response.status === 200 || response.status === 404) event.waitUntil(cache.put(key, response.clone()));
   return response;
+}
+
+// Since 9.4 the ONLYOFFICE client comes as hundreds of separate modules, and
+// some use a base class without declaring it as a dependency: they only work
+// if the scripts run in the order RequireJS asked for them. Whole answers are
+// handed over one after another, in the order of the requests (the downloads
+// themselves still run in parallel).
+let lastScript = Promise.resolve();
+
+function inRequestOrder(pending) {
+  const whole = pending.then(async (response) => {
+    const { status, statusText } = response;
+    // no-store: the browser must not answer a later request from its memory
+    // cache, ahead of the queue. Our own cache already makes it fast.
+    const headers = new Headers(response.headers);
+    headers.set('Cache-Control', 'no-store');
+    return new Response(status === 200 ? await response.arrayBuffer() : null, { status, statusText, headers });
+  });
+  whole.catch(() => {}); // reported to the page when its turn comes
+  const turn = lastScript.then(() => whole);
+  lastScript = turn.catch(() => {});
+  return turn;
 }
 
 // Drops the caches of vendor versions we no longer serve, unless another tab
