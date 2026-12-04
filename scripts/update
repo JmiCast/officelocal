@@ -3,15 +3,26 @@
 #
 #   scripts/update            download/extract what changed
 #   FORCE=1 scripts/update    re-extract even if the version did not change
+#
+# x2t is our own build (x2t/, scripts/build-x2t). The one committed in x2t/dist
+# is used as long as it was built for this ONLYOFFICE; after a version change
+# it is compiled again, which takes about an hour the first time.
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-docker compose --profile tools build --quiet tools
-docker compose --profile tools run --rm -e FORCE="${FORCE:-0}" tools \
-  bash -c 'scripts/fetch-onlyoffice.sh && scripts/fetch-x2t.sh && scripts/write-vendor-info.sh'
+tools() {
+  docker compose --profile tools run --rm -e FORCE="${FORCE:-0}" tools "$@"
+}
 
-# TODO(phase 3): build our own x2t.wasm here when ONLYOFFICE_VERSION changes.
+docker compose --profile tools build --quiet tools
+tools scripts/fetch-onlyoffice.sh
+
+x2t=$(scripts/x2t-version)
+if [ "$(cat x2t/dist/VERSION 2>/dev/null || true)" != "$x2t" ]; then
+  scripts/build-x2t
+fi
+tools bash -c "scripts/install-x2t.sh '$x2t' && scripts/write-vendor-info.sh '$x2t'"
 
 echo
 echo "Siguiente paso: docker compose --profile test run --rm test"

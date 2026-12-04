@@ -20,3 +20,11 @@ node_modules/
 /worker/node_modules/
 /worker/.wrangler/
 /deploy/cloudflare.env
+
+# Local Claude Code settings
+/.claude/settings.local.json
+
+# Our x2t build: only x2t.js, x2t.wasm.br and VERSION are committed.
+/x2t/dist/x2t.wasm
+
+/INFORME-FASE3.md

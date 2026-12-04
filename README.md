@@ -27,13 +27,10 @@ modificar y sin servidor:
 
 ### Limitaciones conocidas
 
-Casi todas vienen del x2t que se usa hoy, el que compila CryptPad, que no lleva
-ICU. Compilar uno propio es el siguiente paso.
-
-- `.csv` y `.txt` se abren, pero se guardan como `.xlsx` y `.docx`: al
-  escribirlos x2t pierde los caracteres que no caben en un byte.
-- `.rtf` no se ofrece: los acentos de los RTF de Word se pierden al leer.
-- No se escriben `.doc`, `.xls`, `.ppt`, `.html`, `.epub` ni PDF/A.
+- `.csv` y `.txt` se abren, pero «Guardar» los escribe como `.xlsx` y `.docx`
+  (no admiten formato ni fórmulas). Para obtener un `.csv` o un `.txt` está
+  «Descargar como», en la pestaña «Archivo» del editor.
+- No se escriben `.doc`, `.ppt`, `.html`, `.epub` ni PDF/A.
 - Pegar o insertar imágenes por URL no está implementado.
 - Probado sobre todo en Chromium. Firefox y Safari no tienen File System
   Access API: descargan el fichero en lugar de sobrescribirlo.
@@ -42,8 +39,9 @@ ICU. Compilar uno propio es el siguiente paso.
 
 Solo hace falta Docker. Nada se instala en el equipo.
 
-Descargar ONLYOFFICE y x2t en la versión fijada en `versions.env` (unos 610 MB
-de descarga la primera vez; queda en `vendor/`, que no se sube al repositorio):
+Descargar ONLYOFFICE en la versión fijada en `versions.env` (unos 550 MB de
+descarga la primera vez; queda en `vendor/`, que no se sube al repositorio) e
+instalar el x2t de `x2t/dist`:
 
 ```bash
 scripts/update
@@ -114,9 +112,28 @@ construcción falla.
 
 ### Actualizar ONLYOFFICE
 
-1. Cambiar `ONLYOFFICE_VERSION` (y `X2T_WASM_VERSION` si procede) en `versions.env`.
-2. `scripts/update`
+1. Cambiar `ONLYOFFICE_VERSION` en `versions.env`.
+2. `scripts/update`. Como la versión ha cambiado, recompila x2t (ver abajo).
 3. Pasar las pruebas de humo.
+
+### x2t
+
+El conversor es el x2t de ONLYOFFICE (`ONLYOFFICE/core`) compilado a
+WebAssembly con Emscripten, en la misma etiqueta que el editor y con los
+conversores de ICU dentro. La receta está en `x2t/` y parte de la que publica
+CryptPad (`cryptpad/onlyoffice-x2t-wasm`); lo que cambia de `core` es un solo
+parche, `x2t/patches/core-wasm.patch`.
+
+```bash
+scripts/build-x2t
+```
+
+Tarda algo más de una hora (casi todo, la optimización final del `.wasm`) y
+usa un volumen de Docker que se puede borrar al terminar. El resultado queda en
+`x2t/dist` y se versiona (`x2t.js`, `x2t.wasm.br` y `VERSION`), así que para
+trabajar en el proyecto no hace falta compilarlo: `scripts/update` solo lo
+recompila si cambia la versión de ONLYOFFICE o `X2T_BUILD` en `versions.env`.
+`x2t/check/cases.mjs` compara lo que lee y escribe un build con otro.
 
 ## Estructura
 
@@ -136,7 +153,8 @@ construcción falla.
 | `tests/` | Pruebas de humo con Playwright |
 | `patches/` | Parches sobre ONLYOFFICE. Vacío a propósito |
 | `deploy/` | Configuración para el hosting |
-| `vendor/` | ONLYOFFICE y x2t descargados (no versionado) |
+| `x2t/` | Receta para compilar x2t a WebAssembly y, en `x2t/dist`, el resultado |
+| `vendor/` | ONLYOFFICE descargado y x2t instalado (no versionado) |
 
 ## Privacidad
 

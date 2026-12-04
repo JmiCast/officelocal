@@ -12,8 +12,9 @@ of the brand/ directory) are NOT covered by that license. See brand/AVISO.md.
 Third-party software
 ====================
 
-This project loads, unmodified, the following components. They are downloaded
-by scripts/update and are not stored in this repository.
+This project loads the following components. ONLYOFFICE Docs is used
+unmodified: it is downloaded by scripts/update and not stored in this
+repository.
 
 ONLYOFFICE Docs (web-apps, sdkjs, core-fonts, dictionaries)
   Copyright (C) Ascensio System SIA
@@ -22,10 +23,17 @@ ONLYOFFICE Docs (web-apps, sdkjs, core-fonts, dictionaries)
   (retention of the original product logo and no grant of trademark rights).
   The original ONLYOFFICE logo and copyright notices are kept as shipped.
 
-x2t compiled to WebAssembly
-  x2t is part of ONLYOFFICE core, Copyright (C) Ascensio System SIA, AGPL v3.
-  WebAssembly build published by the CryptPad project (XWiki SAS):
-  https://github.com/cryptpad/onlyoffice-x2t-wasm
+x2t compiled to WebAssembly (x2t/dist)
+  x2t is part of ONLYOFFICE core, Copyright (C) Ascensio System SIA, AGPL v3:
+  https://github.com/ONLYOFFICE/core
+  The build in x2t/dist is a MODIFIED version of it: the tag named in
+  x2t/dist/VERSION with x2t/patches/core-wasm.patch applied (December 2026),
+  so that it compiles with Emscripten and runs in a browser. The recipe is in
+  x2t/. The build changes start from those published by the CryptPad project
+  (XWiki SAS), AGPL v3: https://github.com/cryptpad/onlyoffice-x2t-wasm
+  It embeds conversion tables of ICU (Copyright (C) Unicode, Inc., Unicode
+  License v3) and links the third-party libraries of ONLYOFFICE core, each
+  under its own license (see 3rd-Party.txt in the ONLYOFFICE distribution).
 
 Fonts
   Only the free-licensed fonts distributed in ONLYOFFICE core-fonts are used.
