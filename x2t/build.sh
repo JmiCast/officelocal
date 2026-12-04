@@ -7,7 +7,7 @@
 #
 #   CORE_TAG  tag of github.com/ONLYOFFICE/core, the same build as sdkjs/web-apps
 #   JOBS      parallel compiler jobs (default 8)
-#   LIBS_ONLY=1  stop before linking x2t (the slow step: wasm-opt takes an hour)
+#   LIBS_ONLY=1  stop before linking x2t
 #
 # Every step leaves a stamp in /work/.done and is skipped the next time, so a
 # failed build resumes where it stopped. To redo one: rm /work/.done/<step>.
@@ -154,7 +154,7 @@ embuild() {
   local cflags="-sUSE_ICU=1 -sUSE_BOOST_HEADERS=0 -Os ${EXTRA_CFLAGS:-}"
   # Headers that core relies on getting through others, which libc++ does not do.
   local cxx_includes="-include cfloat -include climits -include cstdint"
-  local lflags="-sUSE_ICU=1 -sALLOW_MEMORY_GROWTH -sSTACK_SIZE=1mb -sASSERTIONS=0 -sUSE_CLOSURE_COMPILER=1 -sERROR_ON_UNDEFINED_SYMBOLS=0 -sEMULATE_FUNCTION_POINTER_CASTS=1 ${EXTRA_LFLAGS:-}"
+  local lflags="-sUSE_ICU=1 -sALLOW_MEMORY_GROWTH -sSTACK_SIZE=1mb -sASSERTIONS=0 -sERROR_ON_UNDEFINED_SYMBOLS=0 -sEMULATE_FUNCTION_POINTER_CASTS=1 ${EXTRA_LFLAGS:-}"
   mkdir -p "$WORK/obj/$name"
   cd "$WORK/obj/$name"
   qmake \
@@ -165,7 +165,7 @@ embuild() {
     "QMAKE_CXX=em++" \
     "QMAKE_CXXFLAGS+=$cflags $cxx_includes" \
     "QMAKE_LINK=em++" \
-    "QMAKE_LFLAGS+=$lflags $cflags" \
+    "QMAKE_LFLAGS+=$cflags $lflags" \
     "DEFINES+=__linux__ HAVE_UNISTD_H _RWSTD_NO_SETRLIMIT" \
     "CONFIG+=staticlib core_wasm clang_no_exclude_libs" \
     "INCLUDEPATH+=$WORK/boost-install/include" \
@@ -244,9 +244,15 @@ build_libraries() {
 
 # -------------------------------------------------------------------- x2t
 
+# Features of the wasm that Emscripten 4.0.11 produces, as it names them to wasm-opt.
+WASM_FEATURES="--mvp-features --enable-bulk-memory --enable-bulk-memory-opt --enable-call-indirect-overlong \
+  --enable-multivalue --enable-mutable-globals --enable-nontrapping-float-to-int --enable-reference-types --enable-sign-ext"
+
 link_x2t() {
   rm -rf "$WORK/obj/x2t" "$CORE"/build/bin
-  EXTRA_LFLAGS="-L$WORK/boost-install/lib --pre-js $RECIPE/pre-js.js \
+  # Linked at -O1: at -Os Emscripten runs Binaryen's whole -Os pipeline, whose
+  # inlining pass was still running after 70 minutes on a module this size.
+  EXTRA_LFLAGS="-O1 -L$WORK/boost-install/lib --pre-js $RECIPE/pre-js.js \
     --embed-file $WORK/icu-data@/icu \
     -sEXPORTED_RUNTIME_METHODS=ccall,FS,ENV -sEXPORTED_FUNCTIONS=_main1" \
     embuild x2t X2tConverter/build/Qt/X2tConverter.pro
@@ -254,9 +260,12 @@ link_x2t() {
   rm -rf "$OUT" && mkdir -p "$OUT"
   cd "$CORE/build/bin/linux_64"
   cp x2t "$OUT/x2t.js"
-  cp x2t.wasm "$OUT/x2t.wasm"
+  # The same pipeline here, without inlining: half a minute.
+  # shellcheck disable=SC2086
+  "$EMSDK/upstream/bin/wasm-opt" "--no-inline=*" -Os --low-memory-unused --zero-filled-memory --no-stack-ir \
+    $WASM_FEATURES x2t.wasm -o "$OUT/x2t.wasm"
   cd "$OUT"
-  brotli --keep x2t.wasm x2t.js
+  brotli --best --keep x2t.wasm
   ls -l "$OUT"
 }
 

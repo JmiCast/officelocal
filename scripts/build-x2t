@@ -6,8 +6,9 @@
 #   CLEAN=1 scripts/build-x2t     throw the build volume away first
 #   JOBS=4 scripts/build-x2t      fewer compilers at once (default 8; needs RAM)
 #
-# The first build takes about an hour and some 15 GB of Docker disk; all of it
-# lives in the volume `officelocal-x2t-work` and can be deleted afterwards:
+# The first build takes about 20 minutes (10 cores) and 5 GB of Docker disk,
+# plus 2.3 GB for the image; all of it lives in the volume
+# `officelocal-x2t-work` and can be deleted afterwards:
 #
 #   docker volume rm officelocal-x2t-work
 #   docker image rm officelocal-x2t-toolchain
