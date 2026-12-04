@@ -2,15 +2,14 @@
 // sent by the editor in `outputformat`.
 //
 // Only what our x2t build writes correctly; any other format the editor asks
-// for is answered with a conversion error. Left out on purpose:
-// - txt (0x45) and csv (0x104): written one byte per character, so "€" or
-//   typographic quotes are lost. TODO(phase 3): add back with an x2t that has ICU.
-// - doc, xls, ppt, html, fb2: x2t fails. epub: it aborts the whole wasm.
+// for is answered with a conversion error. Left out on purpose: doc, ppt,
+// html and fb2 (x2t fails) and epub (it aborts the whole wasm).
 
 const FORMAT_EXTENSIONS = {
   0x0041: 'docx',
   0x0043: 'odt',
   0x0044: 'rtf',
+  0x0045: 'txt',
   0x004c: 'dotx',
   0x004f: 'ott',
   0x0081: 'pptx',
@@ -19,7 +18,9 @@ const FORMAT_EXTENSIONS = {
   0x0087: 'potx',
   0x008a: 'otp',
   0x0101: 'xlsx',
+  0x0102: 'xls',
   0x0103: 'ods',
+  0x0104: 'csv',
   0x0106: 'xltx',
   0x010a: 'ots',
   0x0201: 'pdf',

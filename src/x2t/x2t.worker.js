@@ -18,8 +18,8 @@ const log = [];
 function loadX2t(x2tUrl) {
   modulePromise ??= new Promise((resolve, reject) => {
     self.Module = {
-      // We instantiate the wasm ourselves: CryptPad's build overwrites
-      // Module.locateFile and would look for x2t.wasm next to this worker.
+      // We fetch the wasm ourselves: x2t.js would look for it next to this
+      // worker, not next to itself.
       instantiateWasm(imports, onInstance) {
         WebAssembly.instantiateStreaming(fetch(new URL('x2t.wasm', x2tUrl)), imports)
           .then(({ instance, module }) => onInstance(instance, module))

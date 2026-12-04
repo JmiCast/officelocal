@@ -2,16 +2,15 @@
 
 import { locale, t } from './i18n.js';
 
-// `saveAs` is set for formats x2t reads but cannot write (or that would lose
-// content): those documents are saved in the modern equivalent.
-//
-// TODO(phase 3): our x2t build has no ICU. Until it does, txt and csv cannot be
-// written without losing characters, and rtf is not offered at all: files from
-// Word, which escape accented letters as 8-bit codes, open with them missing.
+// `saveAs` is set for formats x2t reads but cannot write, and for those that
+// would lose content (txt and csv keep neither formatting nor formulas): those
+// documents are saved in the modern equivalent. The editor's own "Download
+// as" still offers txt and csv.
 const FILE_TYPES = {
   docx: { editor: 'word' },
   doc: { editor: 'word', saveAs: 'docx' },
   odt: { editor: 'word' },
+  rtf: { editor: 'word' },
   txt: { editor: 'word', saveAs: 'docx' },
   dotx: { editor: 'word', saveAs: 'docx' },
   ott: { editor: 'word', saveAs: 'odt' },
@@ -50,6 +49,7 @@ const WRITTEN_FORMATS = {
   xlsx: { description: t('Libro de Excel'), mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
   pptx: { description: t('Presentación de PowerPoint'), mime: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' },
   odt: { description: t('Texto OpenDocument'), mime: 'application/vnd.oasis.opendocument.text' },
+  rtf: { description: t('Texto enriquecido (RTF)'), mime: 'application/rtf' },
   ods: { description: t('Hoja de cálculo OpenDocument'), mime: 'application/vnd.oasis.opendocument.spreadsheet' },
   odp: { description: t('Presentación OpenDocument'), mime: 'application/vnd.oasis.opendocument.presentation' },
   pdf: { description: t('Documento PDF'), mime: 'application/pdf' },

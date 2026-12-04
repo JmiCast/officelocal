@@ -15,9 +15,9 @@ const contains = (...words) => (buffer) => {
 // Formats x2t writes: the fixture is made from an ONLYOFFICE sample with x2t,
 // opened in the editor and saved in the same format.
 const WRITABLE = [
-  { from: 'sample.docx', ext: 'odt', valid: contains('Welcome to') },
-  { from: 'sample.xlsx', ext: 'ods', valid: contains('Great Britain') },
-  { from: 'sample.pptx', ext: 'odp', valid: (buffer) => buffer.length > 100_000 },
+  { from: 'sample.docx', ext: 'odt', valid: contains('key tools in modern society') },
+  { from: 'sample.xlsx', ext: 'ods', valid: contains('DataWave Innovations') },
+  { from: 'sample.pptx', ext: 'odp', valid: contains('Give it a try yourself') },
 ];
 
 for (const { from, ext, valid } of WRITABLE) {
@@ -58,6 +58,54 @@ for (const { file, savedAs, valid } of READ_ONLY) {
 
     expect(saved.name).toBe(file.replace(/\.\w+$/, `.${savedAs}`));
     expect(valid(saved.data), `saved ${savedAs} keeps every character`).toBe(true);
+    privacy.assertClean();
+  });
+}
+
+// Word writes accented letters in rtf as 8-bit escapes (\\'e9), which need the
+// code page tables of ICU to be read.
+test('open an rtf written by Word and save it as rtf', async ({ page, baseURL }) => {
+  const privacy = watchPrivacy(page, baseURL);
+  const bench = new Bench(page);
+  await bench.goto();
+
+  await bench.open('acentos-word.rtf', await fixture('acentos-word.rtf'));
+  const saved = await bench.download();
+  expect(saved.name).toBe('acentos-word.rtf');
+
+  // Back through x2t: the text of the saved rtf, as a docx.
+  const docx = await bench.convert(`data:application/rtf;base64,${saved.data.toString('base64')}`, 'rtf', 'docx');
+  expect(contains('José Ñandú € «cigüeña»')(docx)).toBe(true);
+  privacy.assertClean();
+});
+
+// "Download as" in the editor's File tab: formats our Save button does not
+// write. Codes are AVS_OFFICESTUDIO_FILE_* (server/formats.js).
+const DOWNLOAD_AS = [
+  { file: 'acentos.doc', name: 'acentos.txt', format: 0x45, valid: (data) => data.toString('utf8').includes('José Ñandú € Łódź «cigüeña»') },
+  { file: 'acentos.xls', name: 'acentos.csv', format: 0x104, valid: (data) => data.toString('utf8').includes('José,Málaga,"12,50 €"') },
+];
+
+for (const { file, name, format, valid } of DOWNLOAD_AS) {
+  test(`download ${file} as ${name} from the editor`, async ({ page, baseURL }) => {
+    const privacy = watchPrivacy(page, baseURL);
+    const bench = new Bench(page);
+    await bench.goto();
+    await bench.open(file, await fixture(file));
+
+    const pending = page.waitForEvent('download');
+    await bench.editor.locator('[data-layout-name="toolbar-file"], a[data-tab="file"]').first().click();
+    await bench.editor.getByText('Descargar como').first().click();
+    await bench.editor.locator(`.btn-doc-format[format="${format}"]`).click();
+    // Two dialogs: a warning about what the format loses, then its options.
+    const dialog = bench.editor.locator('.asc-window.modal:visible');
+    await dialog.locator('button.primary').click();
+    await dialog.getByText('Codificación').waitFor();
+    await dialog.locator('button.primary').click();
+
+    const download = await pending;
+    expect(download.suggestedFilename()).toBe(name);
+    expect(valid(await readFile(await download.path())), `${name} keeps every character`).toBe(true);
     privacy.assertClean();
   });
 }

@@ -29,7 +29,7 @@ const has = (text, words) => [].concat(words).every((word) => text.includes(word
 
 // Opens `file` as the editor does (-> Editor.bin).
 async function open(x2t, file, params) {
-  const data = file.includes('/') ? await readFile(new URL(file, import.meta.url)) : await fixture(file);
+  const data = await fixture(file);
   return convert(x2t, { data, from: file.split('.').pop(), to: 'bin', params: { formatTo: CANVAS, ...params } });
 }
 const save = (x2t, bin, to, params) => convert(x2t, { data: bin.data, media: bin.media, from: 'bin', to, params }).data;
@@ -58,7 +58,7 @@ const CASES = {
   'read doc': reads('acentos.doc', 'docx', TEXT),
   'read xls': reads('acentos.xls', 'xlsx', CELLS),
   'read ppt': reads('acentos.ppt', 'pptx', TEXT),
-  'read rtf (Word escapes: \\\'e9)': reads('./word-accents.rtf', 'docx', 'José Ñandú € «cigüeña»'),
+  'read rtf (Word escapes: \\\'e9)': reads('acentos-word.rtf', 'docx', 'José Ñandú € «cigüeña»'),
   'read txt UTF-8': reads('acentos.txt', 'docx', TEXT, { codepage: UTF8 }),
   'read csv UTF-8': reads('acentos.csv', 'xlsx', CELLS, { codepage: UTF8, delimiter: COMMA }),
   'read csv windows-1252': reads('acentos-1252.csv', 'xlsx', CELLS_1252, { codepage: WINDOWS_1252, delimiter: SEMICOLON }),

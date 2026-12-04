@@ -1,9 +1,8 @@
 // Text encodings of csv/txt files.
 //
-// The x2t build we use (CryptPad's) is compiled without ICU: it only decodes
-// UTF-8 and silently drops or mangles anything else. So we decode the file
-// here, with the browser's own tables, and always hand x2t UTF-8.
-// TODO(phase 3): unnecessary once our own x2t is built with ICU.
+// We decode the file here, with the browser's own tables, and hand x2t UTF-8.
+// Our x2t carries ICU's converters too; it gets the encodings the browser
+// does not have (see doc-session.js).
 
 // Encoding ids of the protocol (`codepage` in open commands): the position in
 // c_oAscEncodings (sdkjs) / NSUnicodeConverter::Encodings (core).

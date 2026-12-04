@@ -55,6 +55,7 @@ export class DocSession {
   #userId = null;
 
   #files = new Map(); // path under cache/files/<key>/ -> Uint8Array
+  #downloadNames = new Map(); // path of a converted document -> file name to save it as
   #changesIndex = 0;
   #locks = {};
   #saveParts = new Map(); // savekey -> Uint8Array[]
@@ -245,9 +246,9 @@ export class DocSession {
   // The source and settings for x2t. Text in the encoding the user picked
   // (csv/txt dialog) is turned into UTF-8 first: see text-encoding.js.
   #decoded(source, params) {
-    if (params.codepage == null) return { data: source, params: { formatTo: FORMAT_CANVAS, ...params } };
-    const data = toUtf8(source, params.codepage);
-    if (!data) throw Object.assign(new Error(`unsupported text encoding ${params.codepage}`), { exitCode: X2T_ERROR.Convert });
+    const data = params.codepage == null ? null : toUtf8(source, params.codepage);
+    // No encoding to apply, or one the browser lacks: x2t gets the file as it is.
+    if (!data) return { data: source, params: { formatTo: FORMAT_CANVAS, ...params } };
     return { data, params: { formatTo: FORMAT_CANVAS, ...params, codepage: ENCODING_UTF8 } };
   }
 
@@ -309,7 +310,12 @@ export class DocSession {
   #serveFile(path) {
     const data = this.#files.get(path);
     if (!data) return { status: 404 };
-    return { headers: { 'Content-Type': mimeForExtension(path.split('.').pop()) }, body: data };
+    const headers = { 'Content-Type': mimeForExtension(path.split('.').pop()) };
+    // A converted document is for saving, under the name the editor gave it.
+    // (Without this the browser would show a txt instead of downloading it.)
+    const name = this.#downloadNames.get(path);
+    if (name) headers['Content-Disposition'] = `attachment; filename*=UTF-8''${encodeURIComponent(name)}`;
+    return { headers, body: data };
   }
 
   // The editor posts its whole document in the internal binary format and
@@ -342,11 +348,20 @@ export class DocSession {
         fromExt: 'bin',
         toExt: ext,
         media,
-        params: { formatTo: cmd.outputformat, lcid: cmd.lcid, jsonParams: cmd.jsonparams && JSON.stringify(cmd.jsonparams) },
+        params: {
+          formatTo: cmd.outputformat,
+          lcid: cmd.lcid,
+          jsonParams: cmd.jsonparams && JSON.stringify(cmd.jsonparams),
+          // csv and txt: what the user chose in the editor's dialog.
+          codepage: cmd.codepage,
+          delimiter: cmd.delimiter,
+          delimiterChar: cmd.delimiterChar,
+        },
       });
 
       const path = `output/${saveKey}/document.${ext}`;
       this.#files.set(path, data);
+      if (cmd.title) this.#downloadNames.set(path, cmd.title);
       this.#sendResult('save', 'ok', this.#fileUrl(path), { filetype: ext });
     } catch (error) {
       console.error('[doc-server] could not convert the document', error, error.x2tLog);

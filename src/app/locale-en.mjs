@@ -88,6 +88,7 @@ export default {
   'Libro de Excel': 'Excel workbook',
   'Presentación de PowerPoint': 'PowerPoint presentation',
   'Texto OpenDocument': 'OpenDocument text',
+  'Texto enriquecido (RTF)': 'Rich Text Format (RTF)',
   'Hoja de cálculo OpenDocument': 'OpenDocument spreadsheet',
   'Presentación OpenDocument': 'OpenDocument presentation',
   'Documento PDF': 'PDF document',
