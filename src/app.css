@@ -178,10 +178,10 @@ html:lang(es) .languages [hreflang="es"], html:lang(en) .languages [hreflang="en
 .doc-brand img { width: 1.5rem; height: 1.5rem; }
 @media (max-width: 40rem) { .doc-brand > :not(img) { display: none; } }
 .doc-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* Whose editor this is. Gives way before the document's name does. */
-.doc-credit { flex: 0 1000 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; color: var(--ink-soft); text-decoration: none; }
-.doc-credit:hover, .doc-credit:focus-visible { text-decoration: underline; }
-@media (max-width: 56rem) { .doc-credit { display: none; } }
+/* Whose editor this is: an "i" whose label appears under it on hover or keyboard focus. */
+.doc-credit { position: relative; flex: none; }
+.doc-credit::after { content: attr(aria-label); position: absolute; top: calc(100% + 0.4rem); right: 0; z-index: 10; padding: 0.35em 0.7em; border: 1px solid var(--line); border-radius: 0.4rem; background: var(--surface); color: var(--ink); font-size: 0.8rem; white-space: nowrap; box-shadow: 0 2px 8px rgb(0 0 0 / 15%); opacity: 0; visibility: hidden; transition: opacity 0.12s; pointer-events: none; }
+.doc-credit:hover::after, .doc-credit:focus-visible::after { opacity: 1; visibility: visible; }
 .doc-dirty { flex: none; padding: 0.1em 0.6em; border-radius: 999px; font-size: 0.8rem; color: var(--ink-soft); background: var(--page); }
 .status { flex: 1; min-width: 0; text-align: right; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .status[data-state="error"] { color: var(--danger); }

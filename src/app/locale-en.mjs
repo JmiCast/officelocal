@@ -26,8 +26,7 @@ export default {
   'Editor basado en': 'Editor based on',
   ', de Ascensio System SIA, en una versión modificada (diciembre de 2026). Software libre con licencia AGPL-3.0. ONLYOFFICE es una marca de Ascensio System SIA; este sitio no está afiliado a esa empresa ni cuenta con su respaldo.':
     ', by Ascensio System SIA, in a modified version (December 2026). Free software under the AGPL-3.0 license. ONLYOFFICE is a trademark of Ascensio System SIA; this site is not affiliated with or endorsed by that company.',
-  'Basado en ONLYOFFICE de Ascensio System SIA · versión modificada': 'Based on ONLYOFFICE by Ascensio System SIA · modified version',
-  'Ver la licencia de ONLYOFFICE': 'See the ONLYOFFICE license',
+  'Versión modificada basada en ONLYOFFICE de Ascensio System SIA': 'Modified version based on ONLYOFFICE by Ascensio System SIA',
 
   'Cerrar el documento': 'Close the document',
   'Cambios sin guardar': 'Unsaved changes',

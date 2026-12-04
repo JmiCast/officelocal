@@ -27,7 +27,8 @@ test('the bar credits ONLYOFFICE and the editor shows no logo of its own', async
   await bench.goto();
   await bench.create('word');
   await expect(page.locator('#credit')).toBeVisible();
-  await expect(page.locator('#credit')).toHaveText('Basado en ONLYOFFICE de Ascensio System SIA · versión modificada');
+  await expect(page.locator('#credit')).toHaveAttribute('aria-label', 'Versión modificada basada en ONLYOFFICE de Ascensio System SIA');
+  await page.locator('#credit').hover();
   await expect(page.locator('#credit')).toHaveAttribute('href', /\/onlyoffice\/LICENSE\.txt$/);
   await expect(bench.editor.locator('#toolbar')).toBeVisible();
   await expect(bench.editor.locator('#header-logo')).toBeHidden();

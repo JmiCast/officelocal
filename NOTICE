@@ -29,8 +29,9 @@ ONLYOFFICE Docs (web-apps, sdkjs, core-fonts, dictionaries)
     browser (src/), and conversions are done by the x2t build below.
   - December 2026: the ONLYOFFICE logo in the editor's header is hidden by a
     stylesheet of this project (src/editor-frame/editor.css). In its place
-    the bar above the editor reads "Based on ONLYOFFICE by Ascensio System
-    SIA - modified version".
+    the bar above the editor has an information button that reads
+    "Modified version based on ONLYOFFICE by Ascensio System SIA" and opens
+    the license.
 
 x2t compiled to WebAssembly (x2t/dist)
   x2t is part of ONLYOFFICE core, Copyright (C) Ascensio System SIA, AGPL v3:
